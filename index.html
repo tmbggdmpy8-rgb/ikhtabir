@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر — منصة الاختبارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a22;
+    --card2: #22222e;
+    --primary: #6C63FF;
+    --primary-light: #6C63FF22;
+    --green: #22C55E;
+    --red: #EF4444;
+    --yellow: #F59E0B;
+    --text: #F0F0F5;
+    --sub: #888899;
+    --border: #2a2a38;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Cairo', sans-serif; min-height: 100vh; }
+
+.screen { display: none; }
+.screen.active { display: block; min-height: 100vh; }
+
+/* NAV */
+nav {
+background: rgba(15,15,19,0.95);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+padding: 14px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky; top: 0; z-index: 50;
+}
+.logo { font-size: 24px; font-weight: 900; }
+.logo-i { color: var(–primary); }
+.nav-pro {
+background: linear-gradient(135deg, #F59E0B, #EF4444);
+color: white;
+font-family: ‘Cairo’, sans-serif;
+font-size: 12px;
+font-weight: 800;
+padding: 8px 18px;
+border-radius: 100px;
+border: none;
+cursor: pointer;
+}
+
+/* HOME HERO */
+.home-hero {
+background: linear-gradient(160deg, #1a1a2e 0%, #0f0f13 60%);
+padding: 40px 20px 52px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.home-hero::before {
+content: ‘’;
+position: absolute;
+top: -80px; left: 50%;
+transform: translateX(-50%);
+width: 400px; height: 400px;
+background: radial-gradient(circle, #6C63FF33 0%, transparent 70%);
+pointer-events: none;
+}
+.hero-tag {
+display: inline-block;
+background: var(–primary-light);
+color: var(–primary);
+font-size: 12px;
+font-weight: 700;
+padding: 6px 16px;
+border-radius: 100px;
+margin-bottom: 16px;
+border: 1px solid #6C63FF44;
+}
+.home-hero h1 { font-size: 30px; font-weight: 900; line-height: 1.3; margin-bottom: 10px; }
+.home-hero h1 span { color: var(–primary); }
+.home-hero p { color: var(–sub); font-size: 14px; margin-bottom: 28px; }
+.stats-row { display: flex; justify-content: center; gap: 28px; }
+.stat-num { font-size: 22px; font-weight: 900; color: var(–text); }
+.stat-label { font-size: 11px; color: var(–sub); }
+
+/* CATEGORIES */
+.cats-section { padding: 28px 20px 0; }
+.sec-title {
+font-size: 14px; font-weight: 800; color: var(–sub);
+text-transform: uppercase; letter-spacing: 1px;
+margin-bottom: 14px;
+}
+.cats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.cat-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 20px 14px;
+text-align: center;
+cursor: pointer;
+transition: all 0.25s;
+position: relative;
+overflow: hidden;
+}
+.cat-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, var(–primary) 0%, transparent 60%);
+opacity: 0;
+transition: opacity 0.25s;
+}
+.cat-card:hover { border-color: var(–primary); transform: translateY(-3px); }
+.cat-card:hover::before { opacity: 0.06; }
+.cat-icon { font-size: 34px; margin-bottom: 8px; position: relative; }
+.cat-name { font-size: 15px; font-weight: 800; margin-bottom: 4px; position: relative; }
+.cat-count { font-size: 12px; color: var(–sub); position: relative; }
+.cat-free { display: inline-block; background: #22C55E22; color: var(–green); font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 100px; margin-top: 6px; border: 1px solid #22C55E44; position: relative; }
+.cat-pro { display: inline-block; background: #F59E0B22; color: var(–yellow); font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 100px; margin-top: 6px; border: 1px solid #F59E0B44; position: relative; }
+
+/* PROGRESS */
+.progress-section { padding: 0 20px 32px; }
+.progress-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 14px 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 10px;
+}
+.prog-icon { font-size: 24px; }
+.prog-info { flex: 1; }
+.prog-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.prog-bar-bg { background: var(–border); border-radius: 100px; height: 5px; }
+.prog-bar { height: 5px; border-radius: 100px; background: var(–primary); }
+.prog-pct { font-size: 13px; font-weight: 800; color: var(–primary); }
+
+/* EXAM LIST */
+.exam-list-wrap { padding: 20px; }
+.back-btn {
+display: flex; align-items: center; gap: 8px;
+font-size: 14px; font-weight: 700; color: var(–primary);
+background: none; border: none;
+font-family: ‘Cairo’, sans-serif;
+cursor: pointer; margin-bottom: 20px; padding: 0;
+}
+.list-header { margin-bottom: 20px; }
+.list-header h2 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+.list-header p { font-size: 13px; color: var(–sub); }
+.exam-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 16px;
+margin-bottom: 10px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.exam-card:hover { border-color: var(–primary); }
+.exam-card-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.exam-card-name { font-size: 14px; font-weight: 800; flex: 1; }
+.diff { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 100px; }
+.easy { background: #22C55E22; color: var(–green); }
+.med { background: #F59E0B22; color: var(–yellow); }
+.hard { background: #EF444422; color: var(–red); }
+.exam-meta { display: flex; gap: 14px; font-size: 12px; color: var(–sub); }
+
+/* QUIZ */
+.quiz-header {
+background: var(–card);
+border-bottom: 1px solid var(–border);
+padding: 14px 20px;
+position: sticky; top: 0; z-index: 10;
+}
+.quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.quiz-title-text { font-size: 14px; font-weight: 800; }
+.timer {
+background: var(–primary-light);
+color: var(–primary);
+font-size: 15px; font-weight: 900;
+padding: 6px 14px;
+border-radius: 100px;
+border: 1px solid #6C63FF44;
+font-variant-numeric: tabular-nums;
+}
+.timer.warn { background: #EF444422; color: var(–red); border-color: #EF444444; }
+.q-progress { display: flex; align-items: center; gap: 10px; }
+.q-prog-bar { flex: 1; background: var(–border); border-radius: 100px; height: 4px; }
+.q-prog-fill { height: 4px; border-radius: 100px; background: var(–primary); transition: width 0.4s; }
+.q-prog-text { font-size: 12px; color: var(–sub); font-weight: 700; white-space: nowrap; }
+
+.question-body { padding: 24px 20px 100px; }
+.q-num { font-size: 12px; color: var(–sub); font-weight: 700; margin-bottom: 8px; }
+.q-text { font-size: 17px; font-weight: 700; line-height: 1.65; margin-bottom: 22px; }
+.options { display: grid; gap: 10px; }
+.opt {
+background: var(–card);
+border: 2px solid var(–border);
+border-radius: 14px;
+padding: 14px 16px;
+font-family: ‘Cairo’, sans-serif;
+font-size: 14px; font-weight: 600;
+color: var(–text);
+cursor: pointer;
+text-align: right;
+transition: all 0.2s;
+display: flex; align-items: center; gap: 10px;
+}
+.opt:hover:not(:disabled) { border-color: var(–primary); background: var(–primary-light); }
+.opt.correct { border-color: var(–green); background: #22C55E11; color: #86EFAC; }
+.opt.wrong { border-color: var(–red); background: #EF444411; color: #FCA5A5; }
+.opt:disabled { cursor: default; }
+.opt-letter {
+width: 28px; height: 28px;
+border-radius: 50%;
+background: var(–border);
+display: flex; align-items: center; justify-content: center;
+font-size: 12px; font-weight: 900;
+flex-shrink: 0;
+}
+.opt.correct .opt-letter { background: var(–green); color: #000; }
+.opt.wrong .opt-letter { background: var(–red); color: #fff; }
+
+.exp-box {
+background: var(–primary-light);
+border: 1px solid #6C63FF44;
+border-radius: 12px;
+padding: 14px 16px;
+margin-top: 14px;
+font-size: 13px; line-height: 1.7;
+color: #A5B4FC;
+display: none;
+}
+
+.next-wrap {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+padding: 16px 20px;
+background: linear-gradient(to top, var(–bg) 80%, transparent);
+}
+.next-btn {
+width: 100%;
+background: var(–primary);
+color: white;
+border: none;
+font-family: ‘Cairo’, sans-serif;
+font-size: 16px; font-weight: 800;
+padding: 16px;
+border-radius: 14px;
+cursor: pointer;
+display: none;
+transition: transform 0.2s, opacity 0.2s;
+}
+.next-btn:hover { transform: scale(1.01); }
+
+/* RESULTS */
+.results-wrap { padding: 24px 20px 40px; }
+.result-hero {
+background: linear-gradient(135deg, #1a1a2e, #2d1f6e);
+border: 1px solid #6C63FF44;
+border-radius: 24px;
+padding: 32px 20px;
+text-align: center;
+margin-bottom: 20px;
+position: relative;
+overflow: hidden;
+}
+.result-hero::before {
+content: ‘’;
+position: absolute;
+top: -60px; left: 50%;
+transform: translateX(-50%);
+width: 300px; height: 300px;
+background: radial-gradient(circle, #6C63FF44 0%, transparent 70%);
+}
+.r-emoji { font-size: 60px; margin-bottom: 12px; position: relative; }
+.r-score { font-size: 56px; font-weight: 900; position: relative; }
+.r-label { font-size: 14px; color: #A5B4FC; margin-bottom: 20px; position: relative; }
+.r-stats { display: flex; justify-content: center; gap: 28px; position: relative; }
+.r-stat-num { font-size: 22px; font-weight: 900; }
+.r-stat-label { font-size: 11px; color: var(–sub); }
+
+.analysis-card { background: var(–card); border: 1px solid var(–border); border-radius: var(–radius); padding: 20px; margin-bottom: 16px; }
+.analysis-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 16px; }
+.a-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.a-label { font-size: 13px; color: var(–sub); width: 70px; flex-shrink: 0; }
+.a-bar-bg { flex: 1; background: var(–border); border-radius: 100px; height: 7px; }
+.a-bar { height: 7px; border-radius: 100px; transition: width 0.8s ease; }
+.a-pct { font-size: 12px; font-weight: 800; width: 36px; text-align: left; }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.act-btn {
+padding: 14px;
+border-radius: 14px;
+font-family: ‘Cairo’, sans-serif;
+font-size: 14px; font-weight: 800;
+cursor: pointer; border: none;
+transition: transform 0.2s;
+}
+.act-btn:hover { transform: scale(1.02); }
+.btn-primary { background: var(–primary); color: white; }
+.btn-outline { background: var(–card); color: var(–primary); border: 2px solid var(–primary); }
+
+/* PRO MODAL */
+.modal-bg {
+display: none;
+position: fixed; inset: 0;
+background: rgba(0,0,0,0.85);
+z-index: 200;
+align-items: flex-end;
+justify-content: center;
+padding: 0;
+}
+.modal-bg.show { display: flex; }
+.modal-sheet {
+background: var(–card);
+border-radius: 28px 28px 0 0;
+padding: 32px 24px 40px;
+width: 100%;
+max-width: 500px;
+border-top: 1px solid var(–border);
+animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 40px; height: 4px; background: var(–border); border-radius: 100px; margin: 0 auto 24px; }
+.modal-sheet h2 { font-size: 22px; font-weight: 900; text-align: center; margin-bottom: 6px; }
+.modal-sheet p { font-size: 13px; color: var(–sub); text-align: center; margin-bottom: 24px; }
+.plan-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.plan-card {
+background: var(–card2);
+border: 2px solid var(–border);
+border-radius: 16px;
+padding: 18px 14px;
+text-align: center;
+cursor: pointer;
+transition: border-color 0.2s;
+}
+.plan-card.sel { border-color: var(–primary); background: var(–primary-light); }
+.plan-name { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.plan-price { font-size: 26px; font-weight: 900; color: var(–primary); }
+.plan-period { font-size: 11px; color: var(–sub); margin-bottom: 6px; }
+.plan-feat { font-size: 11px; color: var(–sub); }
+.sub-btn {
+width: 100%;
+background: linear-gradient(135deg, var(–primary), #a855f7);
+color: white;
+border: none;
+font-family: ‘Cairo’, sans-serif;
+font-size: 16px; font-weight: 800;
+padding: 16px;
+border-radius: 14px;
+cursor: pointer;
+margin-bottom: 12px;
+}
+.close-modal {
+width: 100%; background: none; border: none;
+font-family: ‘Cairo’, sans-serif;
+font-size: 13px; color: var(–sub);
+cursor: pointer; padding: 8px;
+}
+
+.feat-list { display: grid; gap: 8px; margin-bottom: 20px; }
+.feat-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.feat-item::before { content: ‘✓’; color: var(–green); font-weight: 900; font-size: 15px; }
+</style>
+
+</head>
+<body>
+
+<!-- HOME -->
+
+<div class="screen active" id="homeScreen">
+  <nav>
+    <div class="logo"><span class="logo-i">اخ</span>تبر</div>
+    <button class="nav-pro" onclick="showModal()">⭐ اشترك Pro</button>
+  </nav>
+  <div class="home-hero">
+    <div class="hero-tag">🎯 استعد وتفوق</div>
+    <h1>كل اختباراتك<br><span>في مكان واحد</span></h1>
+    <p>تحصيلي • قدرات • STEP • رخصة مهنية</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">+3000</div><div class="stat-label">سؤال</div></div>
+      <div class="stat"><div class="stat-num">+100K</div><div class="stat-label">طالب</div></div>
+      <div class="stat"><div class="stat-num">4.9⭐</div><div class="stat-label">تقييم</div></div>
+    </div>
+  </div>
+
+  <div class="cats-section">
+    <div class="sec-title">اختر اختبارك</div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="goExams('tahsili')">
+        <div class="cat-icon">📚</div>
+        <div class="cat-name">التحصيلي</div>
+        <div class="cat-count">160+ سؤال</div>
+        <div class="cat-free">مجاني</div>
+      </div>
+      <div class="cat-card" onclick="goExams('qiyas')">
+        <div class="cat-icon">🧠</div>
+        <div class="cat-name">القدرات</div>
+        <div class="cat-count">80+ سؤال</div>
+        <div class="cat-free">مجاني</div>
+      </div>
+      <div class="cat-card" onclick="goExams('step')">
+        <div class="cat-icon">🏥</div>
+        <div class="cat-name">STEP</div>
+        <div class="cat-count">80+ سؤال</div>
+        <div class="cat-pro">⭐ Pro</div>
+      </div>
+      <div class="cat-card" onclick="goExams('rehsa')">
+        <div class="cat-icon">📋</div>
+        <div class="cat-name">الرخصة المهنية</div>
+        <div class="cat-count">80+ سؤال</div>
+        <div class="cat-pro">⭐ Pro</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="sec-title">تقدمك الأخير</div>
+    <div class="progress-card">
+      <div class="prog-icon">📚</div>
+      <div class="prog-info">
+        <div class="prog-name">التحصيلي — رياضيات</div>
+        <div class="prog-bar-bg"><div class="prog-bar" style="width:65%"></div></div>
+      </div>
+      <div class="prog-pct">65%</div>
+    </div>
+    <div class="progress-card">
+      <div class="prog-icon">🧠</div>
+      <div class="prog-info">
+        <div class="prog-name">القدرات — لفظي</div>
+        <div class="prog-bar-bg"><div class="prog-bar" style="width:80%"></div></div>
+      </div>
+      <div class="prog-pct">80%</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM LIST -->
+
+<div class="screen" id="examListScreen">
+  <nav>
+    <div class="logo"><span class="logo-i">اخ</span>تبر</div>
+    <button class="nav-pro" onclick="showModal()">⭐ Pro</button>
+  </nav>
+  <div class="exam-list-wrap">
+    <button class="back-btn" onclick="goScreen('homeScreen')">← رجوع</button>
+    <div class="list-header">
+      <h2 id="listTitle">اختر الاختبار</h2>
+      <p id="listSub">اختر نوع الاختبار وابدأ التدريب</p>
+    </div>
+    <div id="examCards"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+
+<div class="screen" id="quizScreen">
+  <div class="quiz-header">
+    <div class="quiz-top">
+      <div class="quiz-title-text" id="quizTitle">اختبار</div>
+      <div class="timer" id="timerEl">20:00</div>
+    </div>
+    <div class="q-progress">
+      <div class="q-prog-bar"><div class="q-prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="q-prog-text" id="progText">1/10</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="q-num" id="qNum">السؤال 1</div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="optsEl"></div>
+    <div class="exp-box" id="expBox"></div>
+  </div>
+  <div class="next-wrap">
+    <button class="next-btn" id="nextBtn" onclick="nextQ()">السؤال التالي →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+
+<div class="screen" id="resultsScreen">
+  <nav>
+    <div class="logo"><span class="logo-i">اخ</span>تبر</div>
+    <button class="nav-pro" onclick="showModal()">⭐ Pro</button>
+  </nav>
+  <div class="results-wrap">
+    <div class="result-hero">
+      <div class="r-emoji" id="rEmoji">🎉</div>
+      <div class="r-score" id="rScore">85%</div>
+      <div class="r-label" id="rLabel">ممتاز!</div>
+      <div class="r-stats">
+        <div class="r-stat"><div class="r-stat-num" id="rCorrect">8</div><div class="r-stat-label">صحيح ✓</div></div>
+        <div class="r-stat"><div class="r-stat-num" id="rWrong">2</div><div class="r-stat-label">خطأ ✗</div></div>
+        <div class="r-stat"><div class="r-stat-num" id="rTime">12:30</div><div class="r-stat-label">الوقت</div></div>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <h3>📊 تحليل أدائك</h3>
+      <div class="a-row"><div class="a-label">الفهم</div><div class="a-bar-bg"><div class="a-bar" id="aBar1" style="background:#6C63FF"></div></div><div class="a-pct" id="aPct1"></div></div>
+      <div class="a-row"><div class="a-label">التطبيق</div><div class="a-bar-bg"><div class="a-bar" id="aBar2" style="background:#22C55E"></div></div><div class="a-pct" id="aPct2"></div></div>
+      <div class="a-row"><div class="a-label">التحليل</div><div class="a-bar-bg"><div class="a-bar" id="aBar3" style="background:#F59E0B"></div></div><div class="a-pct" id="aPct3"></div></div>
+    </div>
+    <div class="action-grid">
+      <button class="act-btn btn-primary" onclick="retryExam()">🔄 حاول مجدداً</button>
+      <button class="act-btn btn-outline" onclick="goScreen('homeScreen')">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRO MODAL -->
+
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2>⭐ اختبر Pro</h2>
+    <p>الوصول الكامل لكل الأسئلة والمميزات</p>
+    <div class="feat-list">
+      <div class="feat-item">كل أسئلة STEP والرخصة المهنية</div>
+      <div class="feat-item">+3000 سؤال في جميع المواد</div>
+      <div class="feat-item">تقارير تفصيلية لأدائك</div>
+      <div class="feat-item">اختبارات محاكية بدون حدود</div>
+    </div>
+    <div class="plan-cards">
+      <div class="plan-card sel" id="planM" onclick="selPlan('M')">
+        <div class="plan-name">شهري</div>
+        <div class="plan-price">19ر</div>
+        <div class="plan-period">شهرياً</div>
+        <div class="plan-feat">كل المميزات</div>
+      </div>
+      <div class="plan-card" id="planY" onclick="selPlan('Y')">
+        <div class="plan-name">سنوي 🏆</div>
+        <div class="plan-price">99ر</div>
+        <div class="plan-period">سنوياً — وفر 56%</div>
+        <div class="plan-feat">الأفضل قيمة</div>
+      </div>
+    </div>
+    <button class="sub-btn" onclick="alert('قريباً! سيتم ربط بوابة الدفع 🚀')">اشترك الحين</button>
+    <button class="close-modal" onclick="document.getElementById('modalBg').classList.remove('show')">لا شكراً، أكمل مجاناً</button>
+  </div>
+</div>
+
+<script>
+// =================== QUESTIONS BANK ===================
+const QB = {
+
+  // -------- تحصيلي: رياضيات (40 سؤال) --------
+  math: [
+    {q:'إذا كان 3x - 6 = 9، فما قيمة x؟',o:['5','3','4','6'],c:0,e:'3x = 15 ← x = 5'},
+    {q:'ما ناتج: 2³ × 2²؟',o:['32','16','64','8'],c:0,e:'2⁵ = 32'},
+    {q:'ما مساحة مثلث قاعدته 8 سم وارتفاعه 5 سم؟',o:['20 سم²','40 سم²','13 سم²','10 سم²'],c:0,e:'م = (ق × ع) ÷ 2 = 40 ÷ 2 = 20'},
+    {q:'حل: x² - 5x + 6 = 0',o:['x=2 أو x=3','x=1 أو x=6','x=2 أو x=-3','x=-2 أو x=-3'],c:0,e:'(x-2)(x-3)=0'},
+    {q:'ما قيمة sin(90°)؟',o:['1','0','½','√2/2'],c:0,e:'sin(90°) = 1 دائماً'},
+    {q:'إذا كانت نسبة طالب لطالبة 3:2 والمجموع 50، كم عدد الطلاب؟',o:['30','20','25','15'],c:0,e:'3/5 × 50 = 30'},
+    {q:'ما ناتج: (√25 + √16)؟',o:['9','41','√41','7'],c:0,e:'5 + 4 = 9'},
+    {q:'ما المشترك الأكبر لـ 24 و36؟',o:['12','6','18','9'],c:0,e:'24 = 2³×3، 36 = 2²×3² → م.م.أ = 2²×3 = 12'},
+    {q:'ما قيمة cos(0°)؟',o:['1','0','-1','½'],c:0,e:'cos(0°) = 1'},
+    {q:'ما لوغاريتم 100 للأساس 10؟',o:['2','10','1','100'],c:0,e:'log₁₀(100) = 2 لأن 10² = 100'},
+    {q:'إذا كانت مساحة دائرة 16π، ما قطرها؟',o:['8','4','16','2'],c:0,e:'πr²=16π → r=4 → d=8'},
+    {q:'ما ناتج: (2+3i)(2-3i)؟',o:['13','4','7','-5'],c:0,e:'4 - 9i² = 4 + 9 = 13'},
+    {q:'في متتالية حسابية: 2, 5, 8 ... ما الحد العاشر؟',o:['29','26','32','23'],c:0,e:'a₁₀ = 2 + 9×3 = 29'},
+    {q:'ما مشتقة: f(x) = x³ + 2x؟',o:['3x²+2','3x²','x³+2','6x'],c:0,e:'f\'(x) = 3x² + 2'},
+    {q:'ما حجم مكعب طول ضلعه 4 سم؟',o:['64 سم³','16 سم³','48 سم³','12 سم³'],c:0,e:'4³ = 64'},
+    {q:'ما ناتج: ∫x dx؟',o:['x²/2 + C','x²+ C','2x + C','x + C'],c:0,e:'∫x dx = x²/2 + C'},
+    {q:'ما احتمال إصابة رأس عند رمي عملة مرتين؟',o:['1/4','1/2','3/4','1'],c:0,e:'P = 1/2 × 1/2 = 1/4'},
+    {q:'إذا كان tan(θ) = 1، فما قيمة θ؟',o:['45°','30°','60°','90°'],c:0,e:'tan(45°) = 1'},
+    {q:'ما معادلة الدائرة مركزها (0,0) نصف قطرها 5؟',o:['x²+y²=25','x²+y²=5','x+y=5','x²-y²=25'],c:0,e:'x² + y² = r² = 25'},
+    {q:'ما ناتج: C(5,2)؟',o:['10','20','15','5'],c:0,e:'5!/(2!×3!) = 10'},
+    {q:'ما متوسط: 4، 8، 12، 16؟',o:['10','9','11','12'],c:0,e:'(4+8+12+16)/4 = 40/4 = 10'},
+    {q:'ما وسيط: 3، 7، 5، 9، 1؟',o:['5','7','3','9'],c:0,e:'رتب تصاعدياً: 1,3,5,7,9 → الوسيط = 5'},
+    {q:'ما ناتج: log₂(8)؟',o:['3','2','4','8'],c:0,e:'2³ = 8 → log₂(8) = 3'},
+    {q:'إذا كانت f(x) = 2x+1، ما f(3)؟',o:['7','6','8','5'],c:0,e:'f(3) = 2(3)+1 = 7'},
+    {q:'ما ناتج: (3/4) ÷ (3/8)؟',o:['2','1/2','9/32','3/2'],c:0,e:'3/4 × 8/3 = 2'},
+    {q:'ما زاوية المضلع المنتظم ذي 6 أضلاع؟',o:['120°','60°','90°','108°'],c:0,e:'(6-2)×180/6 = 120°'},
+    {q:'ما مجموع متتالية هندسية: 1+2+4+8+16؟',o:['31','32','30','63'],c:0,e:'S = 1×(2⁵-1)/(2-1) = 31'},
+    {q:'ما ناتج: |−7 + 3|؟',o:['4','10','-4','−10'],c:0,e:'|−4| = 4'},
+    {q:'ما مساحة متوازي أضلاع قاعدته 10 وارتفاعه 6؟',o:['60','30','16','100'],c:0,e:'م = ق × ع = 10 × 6 = 60'},
+    {q:'حل: 2|x-3| = 8',o:['x=7 أو x=-1','x=7 أو x=1','x=5 أو x=1','x=-7 أو x=1'],c:0,e:'|x-3|=4 → x-3=4 أو x-3=-4 → x=7 أو x=-1'},
+    {q:'ما نسبة تغير y إذا تضاعف x في: y = 3x²؟',o:['يتضاعف 4 مرات','يتضاعف','يتضاعف 3 مرات','يبقى ثابتاً'],c:0,e:'y = 3(2x)² = 12x² → يتضاعف 4 مرات'},
+    {q:'ما قيمة: 5! ÷ 3!؟',o:['20','10','60','24'],c:0,e:'5! = 120، 3! = 6، 120÷6 = 20'},
+    {q:'في مربع محيطه 20 سم، ما مساحته؟',o:['25 سم²','100 سم²','16 سم²','400 سم²'],c:0,e:'ضلع = 20÷4 = 5 → م = 5² = 25'},
+    {q:'ما قيمة: 2^(-3)؟',o:['1/8','8','-8','1/6'],c:0,e:'2^(-3) = 1/2³ = 1/8'},
+    {q:'ما الحد الأوسط في: (x+y)²؟',o:['2xy','x²','y²','xy'],c:0,e:'(x+y)² = x² + 2xy + y²، الحد الأوسط = 2xy'},
+    {q:'إذا اشترى سلعة بـ 80 وباعها بربح 25%، فما سعر البيع؟',o:['100','20','60','105'],c:0,e:'80 × 1.25 = 100'},
+    {q:'ما قيمة: sin²θ + cos²θ؟',o:['1','0','2','sin2θ'],c:0,e:'هذه هوية مثلثية أساسية = 1'},
+    {q:'ما الاشتقاق الثاني لـ f(x) = x⁴؟',o:['12x²','4x³','x³','24x'],c:0,e:'f\'(x) = 4x³، f\'\'(x) = 12x²'},
+    {q:'ما ناتج جمع المتسلسلة: Σn من 1 إلى 10؟',o:['55','50','45','60'],c:0,e:'n(n+1)/2 = 10×11/2 = 55'},
+    {q:'إذا كانت الزاوية 150° ما قيمة sin؟',o:['1/2','√3/2','-1/2','1'],c:0,e:'sin(150°) = sin(180°-30°) = sin(30°) = 1/2'},
+  ],
+
+  // -------- تحصيلي: فيزياء (40 سؤال) --------
+  physics: [
+    {q:'ما وحدة قياس القوة؟',o:['نيوتن','جول','واط','أمبير'],c:0,e:'وحدة القوة هي النيوتن N'},
+    {q:'ما قانون نيوتن الثاني؟',o:['F=ma','E=mc²','P=mv','W=Fd'],c:0,e:'القوة = الكتلة × التسارع'},
+    {q:'ما سرعة الضوء في الفراغ؟',o:['3×10⁸ م/ث','3×10⁶ م/ث','3×10¹⁰ م/ث','1×10⁸ م/ث'],c:0,e:'c = 3×10⁸ م/ث'},
+    {q:'ما وحدة قياس الشغل؟',o:['جول','واط','نيوتن','باسكال'],c:0,e:'وحدة الشغل والطاقة هي الجول J'},
+    {q:'ما نوع الموجات الصوتية؟',o:['طولية','عرضية','كهرومغناطيسية','سطحية'],c:0,e:'الصوت موجات ميكانيكية طولية'},
+    {q:'ما معادلة الطاقة الحركية؟',o:['½mv²','mv','mgh','Fd'],c:0,e:'KE = ½mv²'},
+    {q:'ما وحدة قياس الضغط؟',o:['باسكال','نيوتن','جول','واط'],c:0,e:'Pa = N/m²'},
+    {q:'ما القانون الذي يربط بين الشحنة والتيار والزمن؟',o:['Q=It','V=IR','P=VI','F=qv×B'],c:0,e:'الشحنة = التيار × الزمن'},
+    {q:'ما قانون أوم؟',o:['V=IR','P=IV','Q=CV','F=qE'],c:0,e:'الجهد = التيار × المقاومة'},
+    {q:'ما نوع العدسة المحدبة؟',o:['مقربة','مبعدة','مستوية','كلاهما'],c:0,e:'العدسة المحدبة (المجمّعة) تقرّب الأشعة'},
+    {q:'ما طاقة وضع جسم كتلته 2kg على ارتفاع 5م؟',o:['100J','10J','50J','20J'],c:0,e:'PE = mgh = 2×10×5 = 100J'},
+    {q:'ما وحدة قياس الشحنة الكهربائية؟',o:['كولوم','أمبير','فولت','واط'],c:0,e:'وحدة الشحنة هي الكولوم C'},
+    {q:'ما تردد موجة طولها الموجي 2م وسرعتها 340 م/ث؟',o:['170 Hz','680 Hz','85 Hz','340 Hz'],c:0,e:'f = v/λ = 340/2 = 170 Hz'},
+    {q:'ما قانون بقاء الزخم؟',o:['الزخم الكلي ثابت في غياب قوى خارجية','الطاقة ثابتة','الشحنة ثابتة','الكتلة ثابتة'],c:0,e:'قانون بقاء الزخم الخطي'},
+    {q:'ما وحدة قياس المجال الكهربائي؟',o:['N/C','V/m أو N/C','كلاهما صحيح','أمبير'],c:2,e:'N/C = V/m كلاهما صحيح'},
+    {q:'ما نوع التمدد الذي يحدث للمواد عند التسخين؟',o:['تمدد حراري','تقلص','تميع','تبخر'],c:0,e:'المواد تتمدد عند التسخين'},
+    {q:'ما قانون كولوم لقوة التجاذب بين شحنتين؟',o:['F=kq₁q₂/r²','F=ma','F=qv×B','F=GMm/r²'],c:0,e:'قانون كولوم: F = kq₁q₂/r²'},
+    {q:'ما الفرق بين الحرارة والحرارة النوعية؟',o:['الحرارة طاقة، النوعية خاصية للمادة','هما نفس الشيء','الحرارة أكبر','النوعية أعلى دائماً'],c:0,e:'الحرارة النوعية: كمية الحرارة لرفع 1kg درجة واحدة'},
+    {q:'في الحركة المنتظمة، ما علاقة المسافة بالزمن؟',o:['خطية','تربيعية','عكسية','لوغاريتمية'],c:0,e:'d = v×t → علاقة خطية'},
+    {q:'ما وحدة قياس القدرة الكهربائية؟',o:['واط','جول','فولت','أمبير'],c:0,e:'القدرة تقاس بالواط W = J/s'},
+    {q:'ما تأثير مضاعفة نصف قطر مدار الكوكب على قوة الجاذبية؟',o:['تصبح ربع القوة','تتضاعف','تنتصف','تصبح ثمن القوة'],c:0,e:'F ∝ 1/r² → إذا ضاعف r فـ F = F/4'},
+    {q:'ما مبدأ الأرخميدس؟',o:['قوة الطفو = وزن السائل المزاح','الضغط يتوزع بالتساوي','الطاقة محفوظة','العمل = القوة × الإزاحة'],c:0,e:'قوة الطفو تساوي وزن السائل المزاح'},
+    {q:'ما ظاهرة الانعراج؟',o:['انتشار الموجات حول العوائق','انعكاس الضوء','انكسار الضوء','امتصاص الأشعة'],c:0,e:'الانعراج = انتشار الموجات حول الحواف والعوائق'},
+    {q:'ما تسارع الجاذبية الأرضية تقريباً؟',o:['9.8 م/ث²','9 م/ث²','10 م/ث²','كلاهما ب وج مقبول'],c:3,e:'g ≈ 9.8 م/ث² ويُقرَّب إلى 10 م/ث²'},
+    {q:'ما الطاقة المنبعثة من مقاومة 10Ω بتيار 2A لمدة 5 ثوانٍ؟',o:['200J','100J','400J','50J'],c:0,e:'E = I²Rt = 4×10×5 = 200J'},
+    {q:'ما ظاهرة الرنين؟',o:['اهتزاز جسم بتردد طبيعي مطابق','انعكاس الصوت','تضخيم التيار','التداخل'],c:0,e:'الرنين يحدث عندما يتطابق التردد المُطبَّق مع التردد الطبيعي'},
+    {q:'ما القانون الأول لنيوتن؟',o:['الجسم يبقى في حالته ما لم تؤثر عليه قوة','F=ma','لكل فعل رد فعل','الكتلة ثابتة'],c:0,e:'قانون القصور الذاتي'},
+    {q:'ما وحدة قياس شدة الإضاءة؟',o:['كانديلا','لومن','لكس','واط'],c:0,e:'وحدة شدة الإضاءة هي الكانديلا cd'},
+    {q:'ما نوع الإشعاع الأعلى تردداً؟',o:['أشعة غاما','أشعة سينية','فوق بنفسجية','مرئية'],c:0,e:'أشعة غاما لها أعلى تردد وأعلى طاقة'},
+    {q:'إذا أُطلق جسم أفقياً، ما المركبة المتأثرة بالجاذبية؟',o:['العمودية فقط','الأفقية فقط','كلاهما','لا شيء'],c:0,e:'الجاذبية تؤثر فقط على المركبة الرأسية'},
+    {q:'ما قانون هوك؟',o:['F = kx','F = ma','P = F/A','E = ½kx²'],c:0,e:'قوة النابض = ثابت المرونة × الإزاحة'},
+    {q:'ما معامل الأداء لمكيف يكتسب 2000J ويستهلك 500J؟',o:['4','3','2.5','5'],c:0,e:'COP = Q/W = 2000/500 = 4'},
+    {q:'ما سرعة الصوت في الهواء عند 0°C تقريباً؟',o:['331 م/ث','343 م/ث','300 م/ث','400 م/ث'],c:0,e:'سرعة الصوت في الهواء عند 0°C ≈ 331 م/ث'},
+    {q:'ما نوع الحركة إذا كان التسارع صفراً؟',o:['منتظمة','متسارعة','متباطئة','دائرية'],c:0,e:'إذا كان التسارع صفراً فالسرعة ثابتة = حركة منتظمة'},
+    {q:'ما طول موجة الضوء المرئي تقريباً؟',o:['400-700 نانومتر','1-10 نانومتر','0.01-1 نانومتر','1-10 ميكرومتر'],c:0,e:'الطيف المرئي يمتد من 400nm (بنفسجي) إلى 700nm (أحمر)'},
+    {q:'ما قيمة ثابت بلانك تقريباً؟',o:['6.63×10⁻³⁴ J·s','6.63×10³⁴ J·s','9.11×10⁻³¹ kg','1.6×10⁻¹⁹ C'],c:0,e:'h = 6.626×10⁻³⁴ J·s'},
+    {q:'ما المقصود بالكفاءة الحرارية؟',o:['نسبة الشغل المنجز للحرارة الممتصة','نسبة الطاقة المفقودة','سرعة التسخين','معامل التوصيل'],c:0,e:'η = W/Qh × 100%'},
+    {q:'في الدارة المتسلسلة، ما المقاومة الكلية لـ 3Ω و5Ω؟',o:['8Ω','15Ω','2Ω','4Ω'],c:0,e:'R = R₁ + R₂ = 3 + 5 = 8Ω'},
+    {q:'ما ظاهرة دوبلر؟',o:['تغير التردد المُلاحَظ بسبب الحركة النسبية','انعكاس الصوت','تضخيم الصوت','التشتت'],c:0,e:'تردد الصوت يزيد عند الاقتراب ويقل عند الابتعاد'},
+    {q:'ما كتلة الإلكترون تقريباً؟',o:['9.11×10⁻³¹ kg','1.67×10⁻²⁷ kg','1.6×10⁻¹⁹ C','6.02×10²³'],c:0,e:'mₑ = 9.109×10⁻³¹ kg'},
+  ],
+
+  // -------- تحصيلي: كيمياء (40 سؤال) --------
+  chem: [
+    {q:'ما العدد الذري للكربون؟',o:['6','12','8','4'],c:0,e:'الكربون له 6 بروتونات'},
+    {q:'ما الصيغة الكيميائية لحمض الكبريتيك؟',o:['H₂SO₄','H₂SO₃','HCl','HNO₃'],c:0,e:'حمض الكبريتيك = H₂SO₄'},
+    {q:'ما نوع الرابطة في NaCl؟',o:['أيونية','تساهمية','هيدروجينية','فلزية'],c:0,e:'NaCl رابطة أيونية Na⁺ + Cl⁻'},
+    {q:'ما تعريف الأكسدة؟',o:['فقدان إلكترونات','اكتساب إلكترونات','اكتساب بروتونات','فقدان بروتونات'],c:0,e:'الأكسدة = فقدان إلكترونات، الاختزال = اكتساب إلكترونات'},
+    {q:'ما الصيغة الجزيئية للجلوكوز؟',o:['C₆H₁₂O₆','C₆H₆','C₁₂H₂₂O₁₁','CH₄'],c:0,e:'الجلوكوز C₆H₁₂O₆'},
+    {q:'ما معنى تفاعل طارد للحرارة؟',o:['يطلق حرارة للمحيط','يمتص حرارة','لا تغير في الحرارة','يمتص ضوءاً'],c:0,e:'exothermic: ΔH < 0، يطلق طاقة'},
+    {q:'ما العنصر الأكثر وفرة في قشرة الأرض؟',o:['الأكسجين','السيليكون','الألمنيوم','الحديد'],c:0,e:'الأكسجين يشكل نحو 46% من قشرة الأرض'},
+    {q:'ما الصيغة الكيميائية لكربونات الكالسيوم؟',o:['CaCO₃','CaCl₂','Ca(OH)₂','CaSO₄'],c:0,e:'كربونات الكالسيوم (الكلس) = CaCO₃'},
+    {q:'ما قاعدة الأوكتيت؟',o:['الذرات تسعى لامتلاك 8 إلكترونات في الغلاف الخارجي','الذرات تفقد 8 إلكترونات','الغلاف الأول يحوي 8 إلكترونات','الجزيئات لها 8 روابط'],c:0,e:'قاعدة الأوكتيت: ذرات كثيرة تثبت بامتلاك 8 إلكترونات'},
+    {q:'ما حجم مول غاز مثالي عند الظروف القياسية (STP)؟',o:['22.4 لتر','11.2 لتر','24 لتر','1 لتر'],c:0,e:'حجم المول = 22.4L عند 0°C و1 atm'},
+    {q:'ما نوع الرابطة في جزيء H₂O؟',o:['تساهمية قطبية','أيونية','غير قطبية','هيدروجينية'],c:0,e:'رابطة O-H تساهمية قطبية بسبب فرق السالبية الكهربائية'},
+    {q:'كيف يتغير pH عند إضافة حمض لماء؟',o:['يقل','يزيد','يبقى 7','يصبح 14'],c:0,e:'الحمض يزيد H⁺ → pH يقل'},
+    {q:'ما المقصود بالكتلة المولية؟',o:['كتلة مول واحد من المادة بالجرام','عدد الجزيئات في المول','حجم المول','كثافة المادة'],c:0,e:'الكتلة المولية = M بالجرام/مول'},
+    {q:'ما الهيدروكربون الأبسط؟',o:['الميثان CH₄','الإيثان','البروبان','البيوتان'],c:0,e:'الميثان CH₄ أبسط الهيدروكربونات (ألكان)'},
+    {q:'ما تعريف المحلول المنظم (Buffer)؟',o:['محلول يقاوم تغير pH','محلول متعادل','محلول مشبع','محلول قلوي قوي'],c:0,e:'المحلول المنظم يحافظ على pH ثابت تقريباً'},
+    {q:'ما ترتيب الكيمياء العضوية حسب التعريف؟',o:['دراسة مركبات الكربون','دراسة المعادن','دراسة الأحماض','دراسة الغازات النبيلة'],c:0,e:'الكيمياء العضوية تدرس مركبات الكربون'},
+    {q:'ما الفرق بين المخفف والمركّز في الأحماض؟',o:['المخفف قليل التركيز والمركز عالي التركيز','المخفف أقوى','هما نفسهما','حسب قوة الحمض'],c:0,e:'التخفيف والتركيز يتعلقان بالتركيز المولي وليس القوة'},
+    {q:'ما رقم الأكسدة للأكسجين في معظم المركبات؟',o:['-2','+2','-1','0'],c:0,e:'رقم أكسدة O = -2 في معظم المركبات (ما عدا H₂O₂)'},
+    {q:'ما سرعة التفاعل الكيميائي تعتمد على؟',o:['التركيز والحرارة والعامل المساعد','الكتلة فقط','الحجم فقط','اللون'],c:0,e:'تزيد سرعة التفاعل بزيادة التركيز ودرجة الحرارة ووجود الحفاز'},
+    {q:'ما مبدأ لوشاتليه؟',o:['إذا أُثّر على جملة متوازنة فإنها تتحرك لإزالة الأثر','التفاعل يتوقف','الضغط يزيد الاتزان','لا تأثير للتركيز'],c:0,e:'مبدأ لوشاتليه في الاتزان الكيميائي'},
+    {q:'ما الصيغة العامة للألكانات؟',o:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],c:0,e:'الألكانات: CₙH₂ₙ₊₂'},
+    {q:'ما أكثر عناصر الجدول الدوري؟',o:['الفلزات','اللافلزات','أشباه الفلزات','الغازات النبيلة'],c:0,e:'الفلزات تشكل أكثر من 75% من عناصر الجدول الدوري'},
+    {q:'ما تعريف التجنيس Isomers؟',o:['مركبات لها نفس الصيغة الجزيئية وخصائص مختلفة','مركبات متطابقة','عناصر في نفس المجموعة','نظائر للعنصر'],c:0,e:'المتشكلات لها نفس الصيغة الجزيئية لكن بنية مختلفة'},
+    {q:'ما نوع تفاعل الاحتراق؟',o:['طارد للحرارة','ماص للحرارة','معتدل','تحلل'],c:0,e:'الاحتراق يطلق طاقة حرارية → طارد للحرارة'},
+    {q:'ما طريقة فصل المحلول الملحي؟',o:['التبخير والتكثيف','الترشيح','الطرد المركزي','الفصل المغناطيسي'],c:0,e:'الملح يُفصل بالتبخير لأنه ذائب في الماء'},
+    {q:'ما حموضة الليمون (pH تقريباً)؟',o:['2-3','7','9','14'],c:0,e:'عصير الليمون حمضي بقوة pH ≈ 2-3'},
+    {q:'ما المقصود بالتهجين في الكيمياء العضوية؟',o:['دمج مدارات ذرية لتكوين مدارات هجينة','اندماج ذرتين','تفاعل الأكسدة','التبلور'],c:0,e:'التهجين: دمج مدارات ذرية لإنتاج مدارات جديدة متماثلة'},
+    {q:'كم إلكتروناً في أيون Na⁺؟',o:['10','11','12','8'],c:0,e:'Na له 11 إلكتروناً، يفقد 1 → Na⁺ له 10 إلكترونات'},
+    {q:'ما الفرق بين التفاعل العكوس والتفاعل الاتجاهي؟',o:['العكوس يسير في الاتجاهين','الاتجاهي أسرع','العكوس يتوقف','لا فرق'],c:0,e:'التفاعل العكوس ⇌ يسير في كلا الاتجاهين'},
+    {q:'ما اسم عملية تحويل الجلوكوز لطاقة في الخلية؟',o:['التنفس الخلوي','الترسيب','التقطير','التحليل الكهربائي'],c:0,e:'C₆H₁₂O₆ + O₂ → CO₂ + H₂O + ATP'},
+    {q:'ما الرمز الكيميائي للفضة؟',o:['Ag','Si','Sr','Sb'],c:0,e:'Ag من Argentum اللاتينية'},
+    {q:'ما الجزيء غير القطبي من بين الآتي؟',o:['CH₄','HCl','H₂O','NH₃'],c:0,e:'CH₄ متماثل بشكل رباعي السطوح → غير قطبي'},
+    {q:'ما أساس تصنيف الجدول الدوري الحديث؟',o:['العدد الذري','الكتلة الذرية','التكافؤ','الكثافة'],c:0,e:'الجدول الدوري الحديث (ديميتري مندليف) مرتب حسب العدد الذري'},
+    {q:'ما الصيغة الكيميائية للأمونيا؟',o:['NH₃','NO₂','N₂O','HNO₃'],c:0,e:'الأمونيا = NH₃'},
+    {q:'ما وحدة الكمية (المول)؟',o:['6.02×10²³ جسيم','6.02×10²³ جرام','22.4 لتر','1 جرام'],c:0,e:'المول = 6.022×10²³ جسيم (عدد أفوجادرو)'},
+    {q:'ما نوع رابطة O=O في جزيء الأكسجين؟',o:['تساهمية مزدوجة','أيونية','تساهمية أحادية','هيدروجينية'],c:0,e:'O=O رابطة تساهمية مزدوجة غير قطبية'},
+    {q:'ما المقصود بالتعادل الحمضي القاعدي؟',o:['تفاعل حمض مع قاعدة لإنتاج ملح وماء','ذوبان الملح','تأين الماء','تفاعل الأكسدة'],c:0,e:'Acid + Base → Salt + Water'},
+    {q:'ما العنصر الأخف في الجدول الدوري؟',o:['الهيدروجين','الهيليوم','الليثيوم','البيريليوم'],c:0,e:'الهيدروجين أخف عنصر (العدد الذري = 1)'},
+    {q:'ما الوظيفة الكيميائية للإنزيمات؟',o:['حفازات بيولوجية','مصادر طاقة','حاملات أكسجين','مواد هضمية'],c:0,e:'الإنزيمات حفازات بيولوجية تسرع التفاعلات الكيميائية'},
+    {q:'ما الفرق بين الذوبان والانصهار؟',o:['الذوبان في سائل والانصهار تحول صلب لسائل','نفس الشيء','الانصهار في سائل','الذوبان تحول صلب لسائل'],c:0,e:'الذوبان = انتشار مادة في مذيب، الانصهار = تحول صلب → سائل بالحرارة'},
+    {q:'ما عدد الروابط في جزيء النيتروجين N₂؟',o:['ثلاثية','أحادية','مزدوجة','رباعية'],c:0,e:'N≡N رابطة تساهمية ثلاثية قوية جداً'},
+  ],
+
+  // -------- تحصيلي: أحياء (40 سؤال) --------
+  bio: [
+    {q:'ما الوحدة الأساسية للحياة؟',o:['الخلية','الأنسجة','الجهاز','الكائن'],c:0,e:'الخلية أصغر وحدة حية'},
+    {q:'ما وظيفة الميتوكوندريا؟',o:['إنتاج الطاقة ATP','تصنيع البروتين','هضم العضيات','حفظ الماء'],c:0,e:'الميتوكوندريا = محطة الطاقة'},
+    {q:'ما المادة الوراثية في الخلية حقيقية النواة؟',o:['DNA','RNA','البروتين','الجلايكوجين'],c:0,e:'DNA في نواة الخلية حقيقية النواة'},
+    {q:'كم عدد كروموسومات الإنسان؟',o:['46','48','44','23'],c:0,e:'23 زوجاً = 46 كروموسوماً'},
+    {q:'ما الفرق بين الخلية حقيقية النواة وبدائية النواة؟',o:['حقيقية لها نواة محاطة بغشاء','بدائية أكبر','حقيقية أبسط','لا فرق'],c:0,e:'Eukaryote: نواة حقيقية بغشاء / Prokaryote: بدون نواة حقيقية'},
+    {q:'ما عملية البناء الضوئي؟',o:['تحويل ضوء الشمس وCO₂ وH₂O إلى جلوكوز','تحويل الجلوكوز لطاقة','تكوين البروتين','تقسيم الخلية'],c:0,e:'6CO₂ + 6H₂O + ضوء → C₆H₁₂O₆ + 6O₂'},
+    {q:'ما الصبغة الضوئية الرئيسية في النباتات؟',o:['الكلوروفيل','الهيموجلوبين','الميلانين','الكيراتين'],c:0,e:'الكلوروفيل يمتص الضوء ويعطي اللون الأخضر'},
+    {q:'ما أنواع RNA الثلاثة الرئيسية؟',o:['mRNA وtRNA وrRNA','DNA وRNA وBNA','سيتوبلازم ونواة وغشاء','لا يوجد ثلاثة'],c:0,e:'mRNA: رسول، tRNA: ناقل، rRNA: ريبوزومي'},
+    {q:'ما مرض السكري من النوع الأول؟',o:['لا يُنتَج الإنسولين','لا استجابة للإنسولين','نقص السكر','نقص الجلوكاجون'],c:0,e:'النوع الأول: تدمير ذاتي لخلايا بيتا في البنكرياس'},
+    {q:'ما تعريف الطفرة الجينية؟',o:['تغيير في تسلسل DNA','تغيير في البروتين','فقدان كروموسوم','تكرار الخلية'],c:0,e:'الطفرة = تغيير في تسلسل قواعد DNA'},
+    {q:'ما وظيفة الكلية في جسم الإنسان؟',o:['ترشيح الدم وإنتاج البول','ضخ الدم','هضم الطعام','إنتاج هرمونات الجنس'],c:0,e:'الكلية تُصفّي الدم وتُخرج الفضلات عبر البول'},
+    {q:'ما الانتقاء الطبيعي حسب داروين؟',o:['بقاء الأصلح في البيئة','تطور سريع','طفرات عشوائية','التكاثر الجنسي'],c:0,e:'Natural Selection: الأفراد الأكثر تكيفاً يتكاثرون أكثر'},
+    {q:'ما المقصود بالنسيج؟',o:['مجموعة خلايا متخصصة تؤدي وظيفة مشتركة','جهاز حيوي','خلية كبيرة','عضو'],c:0,e:'الأنسجة = خلايا متخصصة تعمل معاً'},
+    {q:'ما الفيروس؟',o:['عامل معدٍ يحتاج خلية مضيف للتكاثر','بكتيريا صغيرة','خلية بدائية','فطر مجهري'],c:0,e:'الفيروس: DNA أو RNA + غلاف بروتيني، طفيلي إجباري'},
+    {q:'ما دور الجهاز المناعي؟',o:['حماية الجسم من الأمراض والعدوى','ضخ الدم','هضم الطعام','التنفس'],c:0,e:'الجهاز المناعي يُميّز الذات من اللاذات ويُقاوم العوامل الممرضة'},
+    {q:'ما عملية الانقسام الخيطي (Mitosis)؟',o:['انقسام خلية لخليتين متطابقتين','انقسام لخلايا جنسية','تكوين DNA جديد','موت الخلية'],c:0,e:'Mitosis: انقسام جسدي ينتج خليتين بنات لهما نفس الكروموسومات'},
+    {q:'ما الفرق بين الجين والأليل؟',o:['الجين الوحدة الوراثية والأليل أحد أشكاله','هما نفس الشيء','الجين أصغر','الأليل في الريبوسوم'],c:0,e:'كل جين قد يأتي بأشكال مختلفة تسمى أليلات'},
+    {q:'ما مرض الإيدز؟',o:['نقص المناعة المكتسب بسبب فيروس HIV','مرض جيني','التهاب بكتيري','مرض وراثي'],c:0,e:'AIDS سببه فيروس HIV الذي يهاجم خلايا CD4+'},
+    {q:'ما وظيفة الريبوسوم؟',o:['تصنيع البروتين','إنتاج الطاقة','هضم الخلية','تخزين الدهون'],c:0,e:'الريبوسوم يترجم mRNA إلى بروتين'},
+    {q:'ما الوراثة الجنسية المرتبطة؟',o:['صفات تحملها كروموسومات الجنس','وراثة متنحية','وراثة وسيطة','وراثة متعددة'],c:0,e:'مثال: عمى الألوان والناعور مرتبطان بالكروموسوم X'},
+    {q:'ما المقصود بالبيئة الداخلية الثابتة (Homeostasis)؟',o:['الحفاظ على ثبات البيئة الداخلية للكائن','النمو','التكيف','التطور'],c:0,e:'Homeostasis: آلية التوازن الداخلي (حرارة، pH، سكر...)'},
+    {q:'ما الدور الرئيسي للجهاز الهضمي؟',o:['تحليل الطعام وامتصاص العناصر الغذائية','التنفس','ضخ الدم','إنتاج الهرمونات'],c:0,e:'الهضم يحلل الجزيئات الكبيرة لمواد قابلة للامتصاص'},
+    {q:'ما السيتوبلازم؟',o:['السائل الجيلاتيني داخل الخلية','الغشاء الخارجي','النواة','الريبوسوم'],c:0,e:'السيتوبلازم وسط الخلية الذي تعوم فيه العضيات'},
+    {q:'ما الفرق بين الخلية النباتية والحيوانية؟',o:['النباتية لها جدار خلوي وبلاستيدات','الحيوانية أكبر','النباتية لها مركزيوم','لا فرق'],c:0,e:'الخلية النباتية: جدار خلوي + كلوروبلاست + فجوة كبيرة'},
+    {q:'ما المقصود بالأنظمة الحيوية؟',o:['خلية ← نسيج ← عضو ← جهاز ← كائن','جزيء فقط','خلية فقط','عضو فقط'],c:0,e:'تنظيم هرمي: خلايا → أنسجة → أعضاء → أجهزة → كائن حي'},
+    {q:'ما هرمون النمو؟',o:['GH من الغدة النخامية','إنسولين من البنكرياس','أدرينالين من الكظرية','تيستوستيرون'],c:0,e:'Growth Hormone يُفرَز من الفص الأمامي للغدة النخامية'},
+    {q:'ما دور الأجسام المضادة؟',o:['الارتباط بالمستضدات وتحييدها','إنتاج الطاقة','نقل الأكسجين','تكسير الجلوكوز'],c:0,e:'Antibodies تتعرف على مستضدات محددة وترتبط بها'},
+    {q:'ما التكاثر اللاجنسي؟',o:['تكاثر بدون تلقيح من كائن واحد','يحتاج ذكر وأنثى','خاص بالحيوانات','أبطأ دائماً'],c:0,e:'Asexual Reproduction: التبرعم، الانشطار، التجزؤ...'},
+    {q:'ما وظيفة الأنسولين؟',o:['خفض مستوى السكر في الدم','رفع السكر','تحليل الدهون','تنظيم الكالسيوم'],c:0,e:'الإنسولين يُحفّز امتصاص الجلوكوز في الخلايا'},
+    {q:'ما الجهاز اللمفاوي؟',o:['شبكة من الأوعية والعقد تُعيد السوائل للدم وتدعم المناعة','جهاز هضمي','جهاز تنفسي','جهاز عصبي'],c:0,e:'الجهاز اللمفاوي ينقل اللمف ويُشارك في المناعة'},
+    {q:'ما مكونات الـ DNA؟',o:['قواعد نيتروجينية + سكر ديوكسيريبوز + فوسفات','بروتين فقط','RNA','أحماض أمينية'],c:0,e:'DNA: سلسلتان مضفورتان من نيوكليوتيدات'},
+    {q:'ما قانون مندل الأول (الفصل)؟',o:['كل زوج من الجينات يفترق أثناء تكوين البويضات','الجينات مرتبطة دائماً','الصفات السائدة تُخفي المتنحية','الوراثة عشوائية'],c:0,e:'Law of Segregation: كل فرد يرث أليلاً من كل أب'},
+    {q:'ما مرض فينيل كيتونيوريا (PKU)؟',o:['اضطراب وراثي في استقلاب الفينيل ألانين','مرض مناعي','عدوى فيروسية','نقص فيتامين'],c:0,e:'PKU: طفرة جينية تمنع تحليل الفينيل ألانين'},
+    {q:'ما الفرق بين الغدد الصماء والقنوية؟',o:['الصماء تُفرز مباشرة في الدم، القنوية عبر قنوات','لا فرق','الصماء أكبر','القنوية أهم'],c:0,e:'Endocrine (صماء) → دم مباشرة / Exocrine (قنوية) → قنوات'},
+    {q:'ما عملية الشيخوخة الخلوية؟',o:['توقف الخلية عن الانقسام مع بقائها حية','موت الخلية','تحول الخلية لسرطانية','طفرة جينية'],c:0,e:'Cellular Senescence: توقف دوري الخلية بشكل دائم'},
+    {q:'ما الميوسيس؟',o:['انقسام اختزالي ينتج خلايا جنسية بنصف الكروموسومات','انقسام خيطي','تكثير DNA','موت الخلية المبرمج'],c:0,e:'Meiosis ينتج 4 خلايا بـ n كروموسوم بدلاً من 2n'},
+    {q:'ما الإنزيم المحلل للـ DNA؟',o:['DNase','RNA Polymerase','Ligase','Helicase'],c:0,e:'DNase (Deoxyribonuclease) يُحلّل روابط الـ DNA'},
+    {q:'ما الجذور الحرة في الكيمياء الحيوية؟',o:['جزيئات غير مستقرة بإلكترون غير مزدوج تضر الخلايا','إنزيمات','بروتينات هيكلية','هرمونات'],c:0,e:'Free Radicals تُسبب ضرراً تأكسدياً للخلايا وترتبط بالشيخوخة والسرطان'},
+    {q:'ما المقصود بالتكيف التطوري؟',o:['صفة تزيد فرص البقاء والتكاثر','طفرة ضارة','تغيير بيئي','وراثة سائدة'],c:0,e:'Adaptation: صفة تطورت لأنها ترفع اللياقة التكيفية'},
+    {q:'ما مرض الألزهايمر بيولوجياً؟',o:['تراكم بروتين أميلويد وتشابك الليفات العصبية','نقص الدوبامين','زيادة السيروتونين','فيروس عصبي'],c:0,e:'Alzheimer: تراكم Beta-Amyloid وTau يُسبب ضياع الخلايا العصبية'},
+  ],
+
+  // -------- قدرات: لفظي (40 سؤال) --------
+  verbal: [
+    {q:'ما مرادف "فصيح"؟',o:['بليغ','صامت','ضعيف','بطيء'],c:0,e:'فصيح وبليغ: حسن البيان والتعبير'},
+    {q:'ما ضد "سخاء"؟',o:['بخل','كرم','جود','عطاء'],c:0,e:'ضد السخاء هو البخل'},
+    {q:'"القلم للكتابة" كـ "المشرط لـ...؟"',o:['الجراحة','الطبخ','الزراعة','البناء'],c:0,e:'القلم أداة الكتابة، المشرط أداة الجراحة'},
+    {q:'ما ضد "الغموض"؟',o:['الوضوح','الظلام','الصعوبة','التعقيد'],c:0,e:'ضد الغموض هو الوضوح والبيان'},
+    {q:'ما مرادف "الحذق"؟',o:['المهارة','الغباء','الكسل','الجهل'],c:0,e:'الحذق = المهارة والإتقان'},
+    {q:'"الطيار للطائرة" كـ "الربان لـ...؟"',o:['السفينة','القطار','السيارة','الدراجة'],c:0,e:'الربان = قائد السفينة'},
+    {q:'ما ضد "الجزر"؟',o:['المد','البحر','الموج','الشاطئ'],c:0,e:'المد والجزر ضدان في حركة المياه'},
+    {q:'ما مرادف "أبلق"؟',o:['أبيض وأسود','أحمر فاتح','أصفر','أخضر'],c:0,e:'الأبلق = ذو لونين أبيض وأسود'},
+    {q:'ما مرادف "الندب"؟',o:['الأثر','الجرح الجديد','الألم','المرض'],c:0,e:'الندب = الأثر الباقي بعد التئام الجرح'},
+    {q:'ما ضد "الإيجاز"؟',o:['الإطناب','البلاغة','الفصاحة','الوضوح'],c:0,e:'الإطناب = الإكثار في الكلام، ضد الإيجاز'},
+    {q:'"الطبيب للمريض" كـ "المعلم لـ...؟"',o:['الطالب','المدرسة','الكتاب','العلم'],c:0,e:'الطبيب يعالج المريض، المعلم يُعلّم الطالب'},
+    {q:'ما مرادف "شحيح"؟',o:['بخيل','كريم','جواد','سخي'],c:0,e:'شحيح وبخيل: لا يُعطي بسهولة'},
+    {q:'ما ضد "الإقدام"؟',o:['الجبن','الشجاعة','الإقدام','الحزم'],c:0,e:'ضد الإقدام والشجاعة هو الجبن والتردد'},
+    {q:'"العين للرؤية" كـ "الأذن لـ...؟"',o:['السمع','التوازن','الشم','الكلام'],c:0,e:'العين للرؤية، الأذن للسمع'},
+    {q:'ما مرادف "اقتصد"؟',o:['وفّر','أنفق','بذّر','أسرف'],c:0,e:'اقتصد = وفّر وتجنب الإسراف'},
+    {q:'ما ضد "الصواب"؟',o:['الخطأ','الحق','الصدق','العدل'],c:0,e:'ضد الصواب هو الخطأ والغلط'},
+    {q:'"الليل للنوم" كـ "النهار لـ...؟"',o:['العمل','الأكل','اللعب','الراحة'],c:0,e:'تناظر منطقي بين الليل/النوم والنهار/العمل'},
+    {q:'ما مرادف "مفتون"؟',o:['مولع','نافر','زاهد','ممل'],c:0,e:'مفتون = مولع ومغرم بشيء'},
+    {q:'ما ضد "الهدوء"؟',o:['الضجيج','الصمت','السكون','الراحة'],c:0,e:'ضد الهدوء هو الضجيج والصخب'},
+    {q:'"الحبر للقلم" كـ "الوقود لـ...؟"',o:['السيارة','الطيارة','السفينة','الدراجة'],c:0,e:'الحبر وقود القلم، الوقود وقود السيارة'},
+    {q:'ما مرادف "وجيز"؟',o:['مختصر','مطوّل','مفصّل','شامل'],c:0,e:'وجيز = مختصر وقصير'},
+    {q:'ما ضد "الكرم"؟',o:['البخل','السخاء','الجود','العطاء'],c:0,e:'ضد الكرم هو البخل والشح'},
+    {q:'"النحل للعسل" كـ "البقرة لـ...؟"',o:['الحليب','اللحم','الجلد','الصوف'],c:0,e:'النحل يُنتج العسل، البقرة تُنتج الحليب'},
+    {q:'ما مرادف "حازم"؟',o:['صارم','متساهل','لين','مرن'],c:0,e:'حازم وصارم: قوي في القرارات'},
+    {q:'ما ضد "الظلم"؟',o:['العدل','الرحمة','الكرم','الحلم'],c:0,e:'ضد الظلم هو العدل والإنصاف'},
+    {q:'"الشمس للنهار" كـ "القمر لـ...؟"',o:['الليل','السماء','النجوم','البحر'],c:0,e:'الشمس تُضيء النهار، القمر يُضيء الليل'},
+    {q:'ما مرادف "عتيق"؟',o:['قديم','جديد','حديث','طازج'],c:0,e:'عتيق = قديم وأثري'},
+    {q:'ما ضد "الصعود"؟',o:['الهبوط','الارتفاع','الطيران','القفز'],c:0,e:'ضد الصعود والارتفاع هو الهبوط والنزول'},
+    {q:'"المعلم للمدرسة" كـ "الطبيب لـ...؟"',o:['المستشفى','الدواء','المريض','العملية'],c:0,e:'المعلم يعمل بالمدرسة، الطبيب بالمستشفى'},
+    {q:'ما مرادف "نزيه"؟',o:['شريف','فاسد','متهاون','مرتشٍ'],c:0,e:'نزيه = شريف أمين بعيد عن الفساد'},
+    {q:'ما ضد "الابتداء"؟',o:['الانتهاء','الاستمرار','التوقف','الانطلاق'],c:0,e:'ضد الابتداء والبداية هو الانتهاء والنهاية'},
+    {q:'"الكتاب للقراءة" كـ "المعمل لـ...؟"',o:['التجارب','الدراسة','الامتحان','التعليم'],c:0,e:'الكتاب وسيلة القراءة، المعمل وسيلة التجارب'},
+    {q:'ما مرادف "فطن"؟',o:['ذكي','غبي','بطيء','عاجز'],c:0,e:'فطن وذكي: سريع الفهم والإدراك'},
+    {q:'ما ضد "السرعة"؟',o:['البطء','التوقف','التأخر','الكسل'],c:0,e:'ضد السرعة هو البطء والتمهل'},
+    {q:'"الماء للعطش" كـ "الطعام لـ...؟"',o:['الجوع','النوم','التعب','الصداع'],c:0,e:'الماء يُروي العطش، الطعام يُشبع الجوع'},
+    {q:'ما مرادف "صريح"؟',o:['واضح','غامض','مبهم','مبطّن'],c:0,e:'صريح وواضح = مباشر في القول'},
+    {q:'ما ضد "الثروة"؟',o:['الفقر','الغنى','المال','الوفرة'],c:0,e:'ضد الثروة والغنى هو الفقر والعوز'},
+    {q:'"الغيوم للمطر" كـ "الثلج لـ...؟"',o:['البرد','الصيف','الحر','الرياح'],c:0,e:'الغيوم تُنتج المطر، البرد الشديد يُنتج الثلج'},
+    {q:'ما مرادف "هادئ"؟',o:['وديع','صاخب','عنيف','مضطرب'],c:0,e:'هادئ ووديع: مسالم دون ضجيج'},
+    {q:'ما ضد "الصدق"؟',o:['الكذب','الأمانة','الصراحة','الإخلاص'],c:0,e:'ضد الصدق هو الكذب والزور'},
+  ],
+
+  // -------- قدرات: كمي (40 سؤال) --------
+  quant: [
+    {q:'إذا كان عمر أحمد ضعف عمر خالد وعمر خالد 15 سنة، ما عمر أحمد؟',o:['30','25','20','35'],c:0,e:'2 × 15 = 30'},
+    {q:'مجموع 3 أرقام متتالية 48، ما أكبرها؟',o:['17','16','15','18'],c:0,e:'3n+3=48 → n=15 → أكبرها=17'},
+    {q:'إذا أنجز عامل عملاً في 6 ساعات، كم ينجز في ساعتين؟',o:['ثلثه','نصفه','ربعه','ثلثيه'],c:0,e:'2/6 = 1/3'},
+    {q:'ما التالي: 2، 4، 8، 16، ...؟',o:['32','24','20','18'],c:0,e:'يُضرب في 2: 16×2=32'},
+    {q:'سيارة سرعتها 80 كم/ساعة، كم تقطع في 3 ساعات؟',o:['240 كم','200 كم','160 كم','280 كم'],c:0,e:'80×3=240'},
+    {q:'إذا كان متوسط 5 أرقام 20، ما مجموعها؟',o:['100','25','50','75'],c:0,e:'20×5=100'},
+    {q:'في 40 طالباً 60% نجحوا، كم طالباً رسب؟',o:['16','24','20','12'],c:0,e:'رسب = 40 - 24 = 16'},
+    {q:'ما التالي: 1، 4، 9، 16، ...؟',o:['25','20','24','36'],c:0,e:'مربعات: 1²،2²،3²،4²،5²=25'},
+    {q:'اشترى سعد بـ 120 ريال بعد خصم 20%، ما السعر الأصلي؟',o:['150 ريال','144 ريال','100 ريال','160 ريال'],c:0,e:'120/0.8=150'},
+    {q:'ما ناتج: 3/4 + 1/2؟',o:['5/4','4/6','2/3','1'],c:0,e:'3/4+2/4=5/4'},
+    {q:'إذا كان ثمن 5 كتب 75 ريالاً، ما ثمن 8 كتب؟',o:['120 ريال','100 ريال','96 ريال','110 ريال'],c:0,e:'75/5=15 لكل كتاب، 15×8=120'},
+    {q:'ما التالي: 3، 6، 12، 24، ...؟',o:['48','36','42','30'],c:0,e:'يُضرب في 2: 24×2=48'},
+    {q:'إذا كانت الزيادة من 80 إلى 100، ما نسبة الزيادة؟',o:['25%','20%','30%','15%'],c:0,e:'(100-80)/80×100 = 25%'},
+    {q:'ما مجموع زوايا المضلع السداسي؟',o:['720°','360°','540°','900°'],c:0,e:'(6-2)×180=720°'},
+    {q:'إذا كانت نسبة الرجال للنساء 3:5 والمجموع 160، كم عدد الرجال؟',o:['60','100','80','40'],c:0,e:'3/8×160=60'},
+    {q:'ما ناتج: 15% من 200؟',o:['30','20','25','15'],c:0,e:'0.15×200=30'},
+    {q:'يعمل رامي 8 ساعات/يوم بأجر 120 ريال، كم يكسب في 5 أيام؟',o:['600 ريال','480 ريال','960 ريال','400 ريال'],c:0,e:'120×5=600'},
+    {q:'ما التالي: 100، 90، 81، 73، ...؟',o:['66','70','65','68'],c:0,e:'الفروق: 10،9،8 → التالي يُطرح 7: 73-7=66'},
+    {q:'إذا كان قطر دائرة 14، ما محيطها؟ (π≈22/7)',o:['44','88','22','66'],c:0,e:'π×d=22/7×14=44'},
+    {q:'ما عدد الأرقام من 1 إلى 100 القابلة للقسمة على 3 و4 معاً؟',o:['8','6','10','12'],c:0,e:'م.م.ع(3،4)=12 → 12،24،36،48،60،72،84،96 = 8 أرقام'},
+    {q:'إذا كانت قيمة التفاحة ضعف قيمة البرتقالة والمجموع 9 ريال، ما قيمة التفاحة؟',o:['6 ريال','3 ريال','4.5 ريال','5 ريال'],c:0,e:'2x+x=9 → x=3 → التفاحة=6'},
+    {q:'ما التالي: 2، 3، 5، 8، 13، ...؟',o:['21','18','20','15'],c:0,e:'متتالية فيبوناتشي: 8+13=21'},
+    {q:'في امتحان 50 سؤالاً، علي أجاب 38 بشكل صحيح. ما نسبة إجاباته الصحيحة؟',o:['76%','80%','72%','78%'],c:0,e:'38/50×100=76%'},
+    {q:'إذا نقص سعر سيارة من 60000 إلى 48000، ما نسبة النقص؟',o:['20%','25%','15%','30%'],c:0,e:'(60000-48000)/60000×100=20%'},
+    {q:'ما مساحة مثلث قائم أضلاعه 3 و4 وقوسه 5؟',o:['6 سم²','12 سم²','10 سم²','7.5 سم²'],c:0,e:'م=½×3×4=6'},
+    {q:'إذا سافر محمد 240 كم في 4 ساعات ثم 180 كم في 3 ساعات، ما متوسط سرعته؟',o:['60 كم/ساعة','55 كم/ساعة','65 كم/ساعة','70 كم/ساعة'],c:0,e:'(240+180)/(4+3)=420/7=60'},
+    {q:'ما التالي: 64، 32، 16، 8، ...؟',o:['4','6','2','8'],c:0,e:'يُقسَّم على 2: 8÷2=4'},
+    {q:'إذا كان عدد الطلاب في 3 فصول 90، ما متوسط الطلاب في كل فصل؟',o:['30','25','35','20'],c:0,e:'90÷3=30'},
+    {q:'ما قيمة x إذا كان 5x + 10 = 35؟',o:['5','3','4','7'],c:0,e:'5x=25 → x=5'},
+    {q:'في متجر: 3 كراسي بـ 270 ريال، كم تكلف 7 كراسٍ؟',o:['630 ريال','540 ريال','700 ريال','490 ريال'],c:0,e:'270/3=90 لكل كرسي، 90×7=630'},
+    {q:'ما ناتج: (12 + 8) × 5 - 20؟',o:['80','100','60','120'],c:0,e:'20×5-20=100-20=80'},
+    {q:'إذا كانت فجوة عداد السيارة 80 كم كل ساعة، كم تقطع في 45 دقيقة؟',o:['60 كم','80 كم','40 كم','50 كم'],c:0,e:'80×(45/60)=80×0.75=60'},
+    {q:'ما التالي: 1، 8، 27، 64، ...؟',o:['125','100','81','144'],c:0,e:'مكعبات: 1³،2³،3³،4³،5³=125'},
+    {q:'إذا كانت نسبة عرض لطول مستطيل 2:5 والمحيط 56 سم، ما الطول؟',o:['20 سم','8 سم','14 سم','16 سم'],c:0,e:'2(2x+5x)=56 → 14x=56 → x=4 → الطول=20'},
+    {q:'ما عدد طرق ترتيب 4 كتب في رف؟',o:['24','12','16','8'],c:0,e:'4! = 4×3×2×1 = 24'},
+    {q:'إذا كانت نسبة الراسبين 15% و255 طالباً نجحوا، كم عدد الراسبين؟',o:['45','30','60','55'],c:0,e:'255=85% → الكل=300، الراسب=15%×300=45'},
+    {q:'ما ناتج: (√36 × √4)?',o:['12','18','6','24'],c:0,e:'6×2=12'},
+    {q:'إذا كان ارتفاع إبريق الماء 30 سم وقطره 10 سم (π≈3)، ما حجمه تقريباً؟',o:['2250 سم³','900 سم³','3000 سم³','1500 سم³'],c:0,e:'V=π×r²×h=3×25×30=2250'},
+    {q:'ما التالي في المتسلسلة: A، C، E، G، ...؟',o:['I','H','F','J'],c:0,e:'الأحرف الفردية: A(1)،C(3)،E(5)،G(7)،I(9)'},
+    {q:'إذا كان x+y=10 وx-y=4، ما قيمة x؟',o:['7','6','8','5'],c:0,e:'جمع المعادلتين: 2x=14 → x=7'},
+  ],
+
+  // -------- STEP (40 سؤال) --------
+  step: [
+    {q:'ما العصب المسؤول عن تعصيب الحجاب الحاجز؟',o:['العصب الحجابي (Phrenic)','العصب المبهم','العصب الصدري','العصب الفرسي'],c:0,e:'The phrenic nerve (C3,C4,C5) innervates the diaphragm'},
+    {q:'ما الجين المرتبط بسرطان الثدي الوراثي؟',o:['BRCA1/2','p53','RB','APC'],c:0,e:'BRCA1 وBRCA2 طفراتهما ترفع خطر سرطان الثدي والمبيض'},
+    {q:'ما آلية عمل الأسبرين؟',o:['تثبيط COX-1 وCOX-2 وتقليل البروستاغلاندين','حجب مستقبلات H2','تثبيط ACE','فتح قنوات الكالسيوم'],c:0,e:'Aspirin: irreversible COX inhibitor → ↓Prostaglandins, ↓TXA2'},
+    {q:'ما المرض المرتبط بطفرة في جين CFTR؟',o:['التليف الكيسي (Cystic Fibrosis)','متلازمة داون','هنتنغتون','الفينيل كيتونيوريا'],c:0,e:'CF: طفرة في CFTR تُسبب إفرازات لزجة تؤثر على الرئة والبنكرياس'},
+    {q:'ما هرمون تضخيم الرئتين؟',o:['Surfactant (من خلايا Type II Pneumocytes)','الكورتيزول','الإنسولين','الأدرينالين'],c:0,e:'Surfactant يقلل الشد السطحي في الحويصلات الهوائية'},
+    {q:'ما الفرق بين الوذمة الكارديوجينية وغير الكارديوجينية؟',o:['الكارديوجينية: ضغط إسفيني > 18 mmHg','الكارديوجينية بروتين منخفض','لا فرق','الكارديوجينية أقل خطورة'],c:0,e:'PCWP > 18 mmHg = cardiogenic edema'},
+    {q:'ما التعليق الصحيح على عمل القلب وفق مبدأ Frank-Starling؟',o:['الانقباض يزيد مع زيادة طول ألياف العضلة قبل الانقباض','الضغط ثابت دائماً','الحجم لا يؤثر على القوة','البريلود لا أهمية له'],c:0,e:'Frank-Starling: ↑Preload → ↑stroke volume'},
+    {q:'ما بكتيريا العقدية الرئوية (Streptococcus pneumoniae)؟',o:['gram+، diplococci، alpha-hemolytic','gram−، rod','gram+، staphylococci','اللولبية'],c:0,e:'S. pneumoniae: lancet-shaped gram+ diplococci'},
+    {q:'ما الحمض الأميني الأساسي الذي لا يُصنَّع في الجسم؟',o:['تريبتوفان (Tryptophan)','ألانين','جلوتامات','أسبارتيت'],c:0,e:'الأحماض الأمينية الأساسية لا تُصنَّع في الجسم وتُستهلك من الغذاء'},
+    {q:'ما الفيروس المسبب لالتهاب الكبد C؟',o:['HCV (ssRNA، Flaviviridae)','HBV (DNA)','HAV (RNA)','EBV'],c:0,e:'HCV: single-stranded RNA virus, غالباً مزمن'},
+    {q:'ما آلية الأنسولين في خفض الجلوكوز؟',o:['تنشيط GLUT4 في العضلات والدهون','تثبيط الكبد فقط','تحفيز الجلوكاجون','تثبيط GLUT2'],c:0,e:'الأنسولين → نقل GLUT4 للغشاء → امتصاص الجلوكوز'},
+    {q:'ما أكثر سبب لفشل القلب الاحتقاني (CHF)؟',o:['ارتفاع ضغط الدم وأمراض الشريان التاجي','عيوب خلقية','داء السكري وحده','قصور الكلى وحده'],c:0,e:'HTN وCAD أكثر أسباب CHF شيوعاً'},
+    {q:'ما الفرق بين الخلايا T المساعدة والقاتلة؟',o:['T helper (CD4): تُنسق المناعة / T killer (CD8): تقتل الخلايا المصابة','لا فرق','CD8 تُنتج أجساماً مضادة','CD4 تقتل الفيروسات مباشرة'],c:0,e:'CD4+ Th → تنشيط B وCD8 / CD8+ CTL → قتل الخلايا المصابة'},
+    {q:'ما مبدأ طريقة PCR؟',o:['تضخيم DNA بتسخين وتبريد متكرر مع بادئات محددة','تسلسل DNA كامل','استنساخ الجين','تخليق بروتين'],c:0,e:'PCR: Denaturation → Annealing → Extension × 30-40 دورة'},
+    {q:'ما تعريف النخر التخثري (Coagulative Necrosis)؟',o:['موت نسيجي مع الحفاظ على شكل الخلية (بدون إنزيمات)','تليين بقايا الخلايا','كلاهما صح','التهاب حاد فقط'],c:0,e:'Coagulative necrosis: البنية محفوظة ← غالباً في احتشاء القلب والكلى'},
+    {q:'ما الأعراض الثلاثية لكوشينغ الكلاسيكية؟',o:['سمنة مركزية + وجه قمري + خطوط ودية','نقص الوزن + إرهاق + انخفاض ضغط','ارتفاع الصوديوم + انخفاض البوتاسيوم + وذمة','سكري + ضغط + أمراض قلب'],c:0,e:'Cushing: هرمون الكورتيزول المرتفع → obesity، moon face، striae'},
+    {q:'ما البكتيريا المسببة لمرض اللايم (Lyme Disease)؟',o:['Borrelia burgdorferi','Treponema pallidum','Rickettsia','Yersinia'],c:0,e:'Lyme Disease: Borrelia burgdorferi → ينتقل عبر قرادة Ixodes'},
+    {q:'ما عمل الدوبامين في الدماغ؟',o:['ناقل عصبي في مسارات المكافأة والحركة','ناقل للألم فقط','ناقل للنوم','يُحرك السيروتونين'],c:0,e:'Dopamine: مسارات nigrostriatal (حركة) وmesolimbic (مكافأة)'},
+    {q:'ما الفرق بين التهاب الرئة الفصي والقصبي؟',o:['الفصي يصيب فصاً كاملاً والقصبي حول القصبات','لا فرق','الفصي أقل خطورة','القصبي فقط بالبكتيريا'],c:0,e:'Lobar: S. pneumoniae في فص كامل / Bronchopneumonia: حول القصبات الهوائية'},
+    {q:'ما الفيتامين الضروري لتخثر الدم؟',o:['فيتامين K','فيتامين C','فيتامين D','فيتامين B12'],c:0,e:'فيتامين K ضروري لتنشيط عوامل التخثر II، VII، IX، X'},
+    {q:'ما الخلايا المسؤولة عن إنتاج الأجسام المضادة؟',o:['الخلايا البائية (Plasma cells)','الخلايا التائية','الضامة','العدلات'],c:0,e:'B cells تتحول لـ Plasma cells التي تُنتج Antibodies'},
+    {q:'ما أسباب ارتفاع الكالسيوم في الدم؟',o:['فرط نشاط جارات الدرقية والأورام','نقص فيتامين D','فشل الكلى','قصور الغدة الدرقية'],c:0,e:'Hypercalcemia: Hyperparathyroidism (PTH↑) والأورام أكثر الأسباب'},
+    {q:'ما التهاب الكبد الفيروسي الأكثر خطورة للانتقال جنسياً؟',o:['HBV و HCV','HAV','HEV','HDV وحده'],c:0,e:'HBV: يُنقَل جنسياً ودماً وعمودياً / HCV: الدم أكثر'},
+    {q:'ما المقصود بـ Sensitivity في الاختبارات التشخيصية؟',o:['نسبة المصابين الذين أعطوا نتيجة إيجابية صحيحة','نسبة الأصحاء الذين أعطوا نتيجة سلبية','دقة الاختبار الكلية','تكرار الاختبار'],c:0,e:'Sensitivity = TP/(TP+FN): قدرة الاختبار على اكتشاف المرض'},
+    {q:'ما الجهاز العصبي اللاإرادي التعاطفي؟',o:['Fight or Flight: يرفع ضربات القلب والضغط ويوسع الحدقة','Rest and Digest','يُبطئ التنفس','يُحفز الهضم'],c:0,e:'Sympathetic: نورإبينفرين → تسارع القلب وتضيق الأوعية'},
+    {q:'ما العلاج الأول لنوبة الربو الحادة؟',o:['موسعات قصبية قصيرة المفعول β2-agonist مثل Salbutamol','الستيرويدات الفموية أولاً','المضادات الحيوية','مضادات الهيستامين'],c:0,e:'SABA (Salbutamol) أسرع موسع قصبي لنوبة الربو الحادة'},
+    {q:'ما الفرق بين السكري النوع 1 و2 وراثياً؟',o:['النوع 1: HLA-DR3/DR4 / النوع 2: عوامل وراثية متعددة','النوع 2 فقط وراثي','النوع 1 ليس وراثياً','كلاهما نفسه'],c:0,e:'T1DM: HLA-linked autoimmune / T2DM: polygenic + lifestyle'},
+    {q:'ما الإنزيم المُحوِّل للأنجيوتنسين (ACE) وأين يتواجد؟',o:['يُحوّل Ang I إلى Ang II في الرئتين','في الكلى فقط','يُفرز من البنكرياس','في القلب فقط'],c:0,e:'ACE: lung endothelium → Angiotensin I → Angiotensin II (vasoconstrictor)'},
+    {q:'ما أعراض كيسة المبيض المتحوصلة (PCOS)؟',o:['عدم انتظام الدورة + زيادة الوزن + فرط الذكورة','ألم حوضي حاد فقط','نزيف حاد','لا أعراض دائماً'],c:0,e:'PCOS: anovulation + hyperandrogenism + polycystic ovaries'},
+    {q:'ما المقصود بـ Positive Predictive Value؟',o:['احتمال وجود المرض عند نتيجة إيجابية','احتمال خلو الشخص السليم من المرض','حساسية الاختبار','نوعية الاختبار'],c:0,e:'PPV = TP/(TP+FP): مفيد في اتخاذ قرار العلاج'},
+    {q:'ما الفارق بين الخثرة (Thrombus) والصمة (Embolus)؟',o:['الخثرة جلطة ثابتة في مكانها والصمة جلطة متنقلة','هما نفسهما','الخثرة في الوريد دائماً','الصمة في الشريان دائماً'],c:0,e:'Thrombus: in-situ clot / Embolus: travels through bloodstream'},
+    {q:'ما الطريقة القياسية لقياس معدل الترشيح الكبيبي (GFR)؟',o:['Creatinine clearance أو تصفية Inulin','BUN وحده','البول 24 ساعة','Cystatin C'],c:0,e:'GFR الدقيق: Inulin clearance / العملي: Creatinine clearance'},
+    {q:'ما الغاز المُنتَج في التنفس الهوائي؟',o:['CO₂ وH₂O','CH₄','NH₃','N₂'],c:0,e:'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 ATP'},
+    {q:'ما المورث الورمي الكابح p53؟',o:['يوقف دورة الخلية عند تلف DNA ويُحفز الموت الخلوي','يُحفز نمو الخلية','يُنتج بروتيناً هيكلياً','يُنظم الهرمونات'],c:0,e:'p53 = "guardian of the genome": يمنع تكاثر خلايا معطوبة DNA'},
+    {q:'ما أسباب فقر الدم الانحلالي؟',o:['تدمير كرات الدم الحمراء: وراثي أو مناعي أو ميكانيكي','نقص الحديد','نزيف مزمن','نقص فيتامين B12'],c:0,e:'Hemolytic Anemia: ↑Bilirubin + ↑LDH + ↑Reticulocytes'},
+    {q:'ما الأعصاب القحفية المسؤولة عن حركة العين؟',o:['III (Oculomotor) وIV (Trochlear) وVI (Abducens)','II فقط','V وVII','I وII'],c:0,e:'CN III: معظم العضلات / CN IV: oblique / CN VI: lateral rectus'},
+    {q:'ما الفرق بين الالتهاب الحاد والمزمن خلوياً؟',o:['الحاد: عدلات / المزمن: خلايا وحيدة ولمفاوية','الحاد: لمفاوية / المزمن: عدلات','كلاهما عدلات','لا فرق'],c:0,e:'Acute: neutrophils (PMN) / Chronic: macrophages, lymphocytes'},
+    {q:'ما التوزيع الطبيعي في الإحصاء الحيوي؟',o:['Bell-shaped curve: 68-95-99.7% rule','منحنى جانبي','توزيع منتظم','توزيع تعسفي'],c:0,e:'±1 SD = 68% / ±2 SD = 95% / ±3 SD = 99.7%'},
+    {q:'ما أسباب ارتفاع الـ TSH؟',o:['قصور الغدة الدرقية الأولي','فرط الدرقية الأولي','ورم النخامة المُفرز لـ TSH','كلاهما ب وج'],c:2,e:'↑TSH = قصور الغدة الدرقية (Primary hypothyroidism) أو ورم TSH نادر'},
+    {q:'ما التدرج الأكسجيني السنخي الشرياني (A-a gradient) ووظيفته؟',o:['يقيس كفاءة تبادل الغاز في الرئة','يقيس ضغط الدم','يقيس حجم الرئة','يقيس تدفق الدم'],c:0,e:'A-a gradient طبيعياً < 15 mmHg، يرتفع في اضطرابات V/Q وتلف السنخ'},
+    {q:'ما مبدأ عمل مثبطات البروتون الضخامي (PPIs)؟',o:['تثبيط H+/K+-ATPase في الخلايا الجدارية بشكل لا رجعي','حجب مستقبلات H2','تحييد الحمض مباشرة','تقليل إفراز الغاسترين'],c:0,e:'PPIs مثل Omeprazole: irreversible block of proton pump'},
+  ],
+
+  // -------- رخصة مهنية (40 سؤال) --------
+  rehsa: [
+    {q:'ما المقصود بالكفايات التعليمية للمعلم؟',o:['مهارات ومعارف وقيم يحتاجها المعلم لأداء مهمته','درجة الماجستير','خبرة 10 سنوات','حفظ المناهج'],c:0,e:'الكفايات التعليمية: المعرفية والمهارية والوجدانية'},
+    {q:'ما نظرية بيجيه في التعلم؟',o:['المراحل المعرفية الأربع: حسية حركية → ما قبل العمليات → عمليات مادية → عمليات شكلية','التعلم الشرطي','الذكاءات المتعددة','التعلم الاجتماعي'],c:0,e:'Piaget: 0-2 / 2-7 / 7-12 / 12+ سنة'},
+    {q:'ما أهمية التغذية الراجعة في التعليم؟',o:['تُساعد المتعلم على تصحيح أخطائه وتحسين أدائه','تُقيّم المعلم فقط','تُحفز الدراسة الذاتية','لا أهمية لها'],c:0,e:'Feedback: ضرورية للتعلم الفعال وتصحيح المسار'},
+    {q:'ما الفرق بين التقويم التكويني والختامي؟',o:['التكويني مستمر أثناء التعلم والختامي في النهاية','التكويني أصعب','الختامي مستمر','لا فرق'],c:0,e:'Formative: أثناء التعلم / Summative: في نهاية الوحدة أو الفصل'},
+    {q:'ما استراتيجية التعلم التعاوني؟',o:['يعمل الطلاب في مجموعات صغيرة لتحقيق هدف مشترك','كل طالب يعمل منفرداً','المعلم يشرح وحده','حفظ ثم تسميع'],c:0,e:'Cooperative Learning: مسؤولية فردية + اعتماد متبادل + تفاعل'},
+    {q:'ما نظرية فيجوتسكي في التعلم؟',o:['منطقة النمو المجاور (ZPD): ما يستطيع الطالب بمساعدة','التعلم الفردي','المراحل المعرفية','الذكاء الثابت'],c:0,e:'ZPD: الفجوة بين ما يستطيع الطالب وحده وبمساعدة معلم/زميل'},
+    {q:'ما المقصود بالتعلم النشط؟',o:['إشراك المتعلم بفاعلية في العملية التعليمية','جلوس الطالب وإنصاته','حفظ المعلومات','اختبارات متكررة'],c:0,e:'Active Learning: مناقشة + حل مشكلات + اكتشاف + مشاريع'},
+    {q:'ما أهداف بلوم المعرفية من الأدنى للأعلى؟',o:['تذكر → فهم → تطبيق → تحليل → تقييم → إبداع','فهم → تذكر → إبداع → تحليل','إبداع → فهم → تذكر','تطبيق أولاً'],c:0,e:'Bloom Revised: Remember، Understand، Apply، Analyze، Evaluate، Create'},
+    {q:'ما المقصود بالتمييز في التعليم؟',o:['تكييف التعليم لمناسبة مستويات واحتياجات الطلاب المختلفة','تفضيل طلاب على آخرين','الفصل بين الطلاب','تقديم مناهج مختلفة لكل طالب'],c:0,e:'Differentiated Instruction: محتوى + عملية + نواتج مُكيَّفة'},
+    {q:'ما استراتيجية طرح الأسئلة الفعالة؟',o:['استخدام أسئلة متنوعة المستويات المعرفية','أسئلة إغلاق فقط','أسئلة الحفظ فقط','سؤال واحد للدرس'],c:0,e:'Effective Questioning: أسئلة تفكير عالٍ + وقت انتظار + توزيع عادل'},
+    {q:'ما معيار SMART للأهداف التعليمية؟',o:['محدد + قابل للقياس + قابل للتحقيق + ذو صلة + محدد بوقت','صعب + طموح + مرن + متكرر + عام','سريع + محفوف بمخاطر + فني + مباشر + رقمي','لا معايير محددة'],c:0,e:'S: Specific / M: Measurable / A: Achievable / R: Relevant / T: Time-bound'},
+    {q:'ما التعلم القائم على المشروعات (PBL)؟',o:['تعلم عميق من خلال مشروع حقيقي ذي معنى','تعلم من الكتاب فقط','تعلم بالتكرار','اختبارات مستمرة'],c:0,e:'PBL: مشكلة حقيقية → تحقيق → نتاج → عرض'},
+    {q:'ما المقصود بأنماط التعلم؟',o:['الطرق التي يُفضّلها الأفراد في استقبال المعلومات وتجهيزها','مستوى الذكاء','درجة الانتباه','سرعة الحفظ'],c:0,e:'Learning Styles: VARK (Visual, Auditory, Read/Write, Kinesthetic)'},
+    {q:'ما مبدأ التعزيز في نظرية سكينر؟',o:['السلوك يزداد إذا أعقبته نتائج إيجابية','العقاب يُعلّم أفضل','التعلم فطري','الدافعية داخلية فقط'],c:0,e:'Positive Reinforcement (Skinner): المكافأة تُقوّي السلوك المرغوب'},
+    {q:'ما أنواع الذكاءات المتعددة لغاردنر؟',o:['لغوي + رياضي + موسيقي + جسدي + مكاني + اجتماعي + ذاتي + طبيعي','ذكاء عام فقط (g)','ذكاء عاطفي فقط','الذكاء الأكاديمي فقط'],c:0,e:'Gardner: 8 أنواع من الذكاء لكل إنسان مزيج فريد منها'},
+    {q:'ما التقييم الأصيل (Authentic Assessment)؟',o:['تقييم يعكس مهام واقعية ذات معنى','اختبارات معيارية فقط','حفظ وتسميع','اختبارات MCQ فقط'],c:0,e:'Authentic Assessment: ملفات إنجاز، مشاريع، عروض تقديمية'},
+    {q:'ما المقصود بإدارة الصف الفعالة؟',o:['خلق بيئة تعلم منظمة ومحفزة','السيطرة بالعقاب','إسكات الطلاب','قواعد صارمة'],c:0,e:'Classroom Management: روتين واضح + علاقات إيجابية + استجابة استباقية'},
+    {q:'ما الفرق بين التعليم المتمايز والفردي؟',o:['التمايز لمجموعات داخل الفصل والفردي لكل طالب منفرداً','هما نفسهما','التمايز للموهوبين فقط','الفردي عن بُعد فقط'],c:0,e:'Differentiated: لمجموعات / Individualized: لكل طالب بخطة IEP'},
+    {q:'ما نموذج ADDIE للتصميم التعليمي؟',o:['تحليل + تصميم + تطوير + تنفيذ + تقييم','اختبار + تعديل + تطبيق','مناهج + معلم + طالب','لا نموذج موحد'],c:0,e:'ADDIE: Analysis، Design، Development، Implementation، Evaluation'},
+    {q:'ما المقصود بالتعلم المدمج (Blended Learning)؟',o:['دمج التعلم الوجاهي والتعلم الإلكتروني','تعلم عن بعد فقط','تعلم تقليدي فقط','تعلم ذاتي فقط'],c:0,e:'Blended Learning يجمع بين الفصل التقليدي والمنصات الرقمية'},
+    {q:'ما عناصر التخطيط الجيد للدرس؟',o:['الأهداف + المحتوى + الاستراتيجيات + الوسائل + التقييم','الشرح فقط','الكتاب المدرسي فقط','الاختبار النهائي'],c:0,e:'خطة الدرس: أهداف SMART + استراتيجيات متنوعة + تقييم مستمر'},
+    {q:'ما أهمية التعلم ما وراء المعرفي (Metacognition)؟',o:['وعي المتعلم بعمليات تفكيره ومراقبتها وتنظيمها','الحفظ السريع','القدرة على الاختبارات','الذكاء العام'],c:0,e:'Metacognition: "التفكير في التفكير" → تعلم مستقل وفعال'},
+    {q:'ما المقصود بصعوبات التعلم؟',o:['اضطرابات في المعالجة العصبية تؤثر على القراءة والكتابة والحساب','ضعف الذاكرة','الكسل','قصر النظر'],c:0,e:'Learning Disabilities: Dyslexia (قراءة) / Dysgraphia (كتابة) / Dyscalculia (حساب)'},
+    {q:'ما استراتيجية التفكير الناقد في الفصل؟',o:['طرح مشكلات مفتوحة + مناقشة + تحليل الحجج + التقييم','حفظ المعلومات + تسميعها','أسئلة إغلاق فقط','تلخيص الكتاب'],c:0,e:'Critical Thinking: Analysis، Evaluation، Inference، Explanation'},
+    {q:'ما مفهوم المساءلة في التعليم؟',o:['تحمّل المعلم والمدرسة مسؤولية نتائج الطلاب','عقوبة المعلمين','رقابة مستمرة','إدارة الوقت'],c:0,e:'Accountability: ربط نتائج الطلاب بجودة التدريس والمدرسة'},
+    {q:'ما الفرق بين التعلم السطحي والعميق؟',o:['السطحي حفظ دون فهم والعميق ربط وتوظيف المعرفة','السطحي للضعاف والعميق للأذكياء','لا فرق في النتيجة','السطحي أفضل للاختبارات'],c:0,e:'Deep Learning: معنى + ربط + توظيف / Surface: حفظ دون فهم'},
+    {q:'ما وظيفة ملف إنجاز الطالب (Portfolio)؟',o:['توثيق تطور الطالب وإنجازاته عبر الزمن','بديل للاختبارات فقط','تقييم المعلم','حفظ ورق الطالب'],c:0,e:'Portfolio: أداة تقييم أصيلة تُظهر نمو الطالب ومساره'},
+    {q:'ما الحاجات الأساسية لماسلو في هرمية الاحتياجات؟',o:['فسيولوجية → أمان → انتماء → تقدير → تحقيق الذات','تحقيق الذات أولاً','الانتماء أساس الهرم','الأمان أهم من الفسيولوجية'],c:0,e:'Maslow Hierarchy: بدءاً من القاعدة الفسيولوجية وصولاً للتحقيق الذاتي'},
+    {q:'ما مهارات القرن الواحد والعشرين في التعليم؟',o:['التفكير الناقد + التواصل + التعاون + الإبداع (4Cs)','الحفظ والاسترجاع','الانضباط والطاعة','المعرفة الأكاديمية فقط'],c:0,e:'4Cs: Critical Thinking، Communication، Collaboration، Creativity'},
+    {q:'ما مبدأ التعليم الشامل (Inclusive Education)؟',o:['دمج جميع الطلاب بما فيهم ذوو الاحتياجات الخاصة في الفصول العادية','فصل الطلاب حسب قدراتهم','التعليم للموهوبين فقط','تعليم خاص منفصل'],c:0,e:'Inclusive Education: حق الجميع في التعليم في بيئة مشتركة'},
+    {q:'ما التعليم المتمايز حسب كارول آن طوملينسون؟',o:['تكييف المحتوى والعملية والنواتج لمختلف المتعلمين','تقديم درسين مختلفين','فصل الطلاب','مناهج مختلفة'],c:0,e:'Differentiation: Content + Process + Product بحسب استعداد الطالب وميوله'},
+    {q:'ما معادل الكفاءة التدريسية في نموذج كيركباتريك؟',o:['المستوى الثالث: السلوك (تطبيق التعلم في العمل)','درجة الرضا','معدل الاجتياز','عدد الحضور'],c:0,e:'Kirkpatrick Level 3: Behavior - تغيير السلوك بعد التدريب'},
+    {q:'ما الخطة التعليمية الفردية (IEP)؟',o:['خطة مُصمَّمة لطالب من ذوي الاحتياجات الخاصة تحدد أهدافه وخدماته','خطة للطلاب الموهوبين فقط','جدول الحصص اليومي','خطة المعلم السنوية'],c:0,e:'IEP: Individualized Education Program - إلزامية لذوي الاحتياجات الخاصة'},
+    {q:'ما استراتيجية Think-Pair-Share؟',o:['طالب يفكر منفرداً ثم يناقش زميله ثم يشارك الصف','عرض جماعي مباشر','تفكير جماعي فقط','شرح المعلم ثم الطالب'],c:0,e:'TPS: استراتيجية تعلم نشط تُنمّي التفكير والتواصل'},
+    {q:'ما دور المرشد الأكاديمي في المدرسة؟',o:['دعم الطلاب أكاديمياً ومهنياً وتطويرياً','إعطاء الدروس الخصوصية','إدارة المدرسة','رقابة المعلمين'],c:0,e:'Academic Counselor: توجيه + دعم + تخطيط مسار الطالب'},
+    {q:'ما معيار الإتقان في التعلم للإتقان لبلوك؟',o:['أن يُحقق 80-90% من الطلاب الأهداف المحددة','نجاح نصف الطلاب فقط','المعلم يحدد النسبة عشوائياً','100% للجميع فقط'],c:0,e:'Mastery Learning (Bloom): 80-90% mastery before moving on'},
+    {q:'ما نموذج SAMR في التقنية التعليمية؟',o:['استبدال + تعديل + توسيع + إعادة تعريف','تصميم + تطبيق + مراجعة','تقليدي + حديث + مدمج','لا نموذج محدد'],c:0,e:'SAMR: Substitution→Augmentation→Modification→Redefinition'},
+    {q:'ما الفرق بين المنهج المكتوب والمُدرَّس؟',o:['المكتوب: ما في الوثائق الرسمية / المُدرَّس: ما يُنفَّذ فعلاً في الفصل','هما نفسهما دائماً','المُدرَّس أشمل','المكتوب غير رسمي'],c:0,e:'Curriculum Gaps: الفجوة بين Written وTaught وLearned curriculum'},
+    {q:'ما نظرية الدافعية الجوهرية لديسي وريان؟',o:['الإنسان مدفوع بالكفاءة والاستقلالية والانتماء','الدافعية خارجية فقط','المكافأة هي الدافع الوحيد','الخوف يُعلّم أفضل'],c:0,e:'Self-Determination Theory: Competence + Autonomy + Relatedness'},
+    {q:'ما المقصود بتحليل احتياجات التدريب (TNA)؟',o:['تحديد الفجوة بين الأداء الحالي والمطلوب لتصميم برامج تدريبية','تقييم المعلم النهائي','رصد غيابات المعلمين','إعداد الجداول الدراسية'],c:0,e:'Training Needs Analysis: تُحدد ما يحتاجه المعلمون من تطوير مهني'},
+  ]
+};
+
+// =================== EXAM CONFIG ===================
+const EXAMS = {
+  tahsili: {
+    title: '📚 التحصيلي',
+    sub: 'رياضيات، فيزياء، كيمياء، أحياء',
+    items: [
+      {name:'رياضيات — الجبر والمعادلات', q:10, t:15, d:'easy', topic:'math'},
+      {name:'رياضيات — الاحتمالات والإحصاء', q:10, t:15, d:'medium', topic:'math'},
+      {name:'رياضيات — التفاضل والتكامل', q:10, t:15, d:'hard', topic:'math'},
+      {name:'فيزياء — ميكانيكا وحرارة', q:10, t:15, d:'medium', topic:'physics'},
+      {name:'فيزياء — كهرباء وموجات', q:10, t:15, d:'hard', topic:'physics'},
+      {name:'كيمياء — الجدول الدوري والروابط', q:10, t:15, d:'easy', topic:'chem'},
+      {name:'كيمياء — التفاعلات والتوازن', q:10, t:15, d:'medium', topic:'chem'},
+      {name:'أحياء — الخلية والوراثة', q:10, t:15, d:'easy', topic:'bio'},
+      {name:'أحياء — الأجهزة الحيوية', q:10, t:15, d:'medium', topic:'bio'},
+    ]
+  },
+  qiyas: {
+    title: '🧠 القدرات',
+    sub: 'لفظي وكمي',
+    items: [
+      {name:'لفظي — المترادفات والأضداد', q:10, t:12, d:'easy', topic:'verbal'},
+      {name:'لفظي — التناظر اللفظي', q:10, t:12, d:'medium', topic:'verbal'},
+      {name:'لفظي — الأسلوب اللغوي', q:10, t:12, d:'hard', topic:'verbal'},
+      {name:'كمي — العمليات الحسابية', q:10, t:15, d:'easy', topic:'quant'},
+      {name:'كمي — المسائل الكلامية', q:10, t:15, d:'medium', topic:'quant'},
+      {name:'كمي — المتتاليات والأنماط', q:10, t:15, d:'hard', topic:'quant'},
+    ]
+  },
+  step: {
+    title: '🏥 STEP',
+    sub: 'اختبار الترخيص الطبي السعودي',
+    items: [
+      {name:'تشريح وفسيولوجيا', q:10, t:20, d:'hard', topic:'step', pro:true},
+      {name:'باثولوجيا وأحياء دقيقة', q:10, t:20, d:'hard', topic:'step', pro:true},
+      {name:'علم الأدوية والكيمياء الحيوية', q:10, t:20, d:'hard', topic:'step', pro:true},
+      {name:'طب داخلي وجراحة', q:10, t:20, d:'hard', topic:'step', pro:true},
+    ]
+  },
+  rehsa: {
+    title: '📋 الرخصة المهنية',
+    sub: 'التربية وعلم النفس والتدريس',
+    items: [
+      {name:'نظريات التعلم والتعليم', q:10, t:15, d:'medium', topic:'rehsa', pro:true},
+      {name:'طرق التدريس والاستراتيجيات', q:10, t:15, d:'medium', topic:'rehsa', pro:true},
+      {name:'التقييم والقياس التربوي', q:10, t:15, d:'hard', topic:'rehsa', pro:true},
+      {name:'إدارة الصف والبيئة التعليمية', q:10, t:15, d:'easy', topic:'rehsa', pro:true},
+    ]
+  }
+};
+
+// =================== STATE ===================
+let state = { qs:[], idx:0, correct:0, timeLeft:0, timer:null, startTime:null, answered:false, examName:'' };
+
+// =================== FUNCTIONS ===================
+function goScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goExams(type) {
+  const ex = EXAMS[type];
+  document.getElementById('listTitle').textContent = ex.title;
+  document.getElementById('listSub').textContent = ex.sub;
+  const dl = {easy:'easy',medium:'med',hard:'hard'};
+  const dn = {easy:'سهل',medium:'متوسط',hard:'صعب'};
+  document.getElementById('examCards').innerHTML = ex.items.map((e,i)=>`
+    <div class="exam-card" onclick="${e.pro?`showModal()`:`startExam('${type}',${i})`}">
+      <div class="exam-card-row">
+        <div class="exam-card-name">${e.pro?'🔒 ':''}${e.name}</div>
+        <div class="diff ${dl[e.d]}">${dn[e.d]}</div>
+      </div>
+      <div class="exam-meta"><span>❓ ${e.q} سؤال</span><span>⏱️ ${e.t} دقيقة</span></div>
+    </div>`).join('');
+  goScreen('examListScreen');
+}
+
+function shuffleOptions(q) {
+  const combined = q.o.map((o, i) => ({ text: o, isCorrect: i === q.c }));
+  combined.sort(() => Math.random() - 0.5);
+  return { ...q, o: combined.map(x => x.text), c: combined.findIndex(x => x.isCorrect) };
+}
+
+function startExam(type, idx) {
+  const ex = EXAMS[type].items[idx];
+  const pool = QB[ex.topic] || QB.math;
+  state.qs = [...pool].sort(()=>Math.random()-0.5).slice(0, ex.q).map(shuffleOptions);
+  state.idx = 0; state.correct = 0;
+  state.timeLeft = ex.t * 60;
+  state.startTime = Date.now();
+  state.examName = ex.name;
+  document.getElementById('quizTitle').textContent = ex.name;
+  goScreen('quizScreen');
+  renderQ();
+  runTimer();
+}
+
+function renderQ() {
+  const q = state.qs[state.idx];
+  state.answered = false;
+  document.getElementById('qNum').textContent = `السؤال ${state.idx+1}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('expBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  const letters = ['أ','ب','ج','د'];
+  document.getElementById('optsEl').innerHTML = q.o.map((o,i)=>`
+    <button class="opt" onclick="pick(${i})">
+      <span class="opt-letter">${letters[i]}</span>${o}
+    </button>`).join('');
+  const pct = (state.idx/state.qs.length)*100;
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progText').textContent = `${state.idx+1}/${state.qs.length}`;
+}
+
+function pick(idx) {
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.qs[state.idx];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(o=>o.disabled=true);
+  opts[q.c].classList.add('correct');
+  if(idx!==q.c) opts[idx].classList.add('wrong');
+  else state.correct++;
+  const eb = document.getElementById('expBox');
+  eb.textContent = '💡 ' + q.e;
+  eb.style.display = 'block';
+  const nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  nb.textContent = state.idx < state.qs.length-1 ? 'السؤال التالي →' : 'النتيجة 🎉';
+}
+
+function nextQ() {
+  state.idx++;
+  state.idx >= state.qs.length ? showResults() : renderQ();
+}
+
+function runTimer() {
+  clearInterval(state.timer);
+  updateTimer();
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    updateTimer();
+    if(state.timeLeft<=0){ clearInterval(state.timer); showResults(); }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m=Math.floor(state.timeLeft/60), s=state.timeLeft%60;
+  const el = document.getElementById('timerEl');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer'+(state.timeLeft<60?' warn':'');
+}
+
+function showResults() {
+  clearInterval(state.timer);
+  const total = state.qs.length;
+  const pct = Math.round((state.correct/total)*100);
+  const elapsed = Math.floor((Date.now()-state.startTime)/1000);
+  const em=Math.floor(elapsed/60), es=elapsed%60;
+  let emoji='😢', label='تحتاج مزيداً من التدريب 💪';
+  if(pct>=90){emoji='🏆';label='رائع جداً! أداء استثنائي';}
+  else if(pct>=75){emoji='🎉';label='جيد جداً! استمر';}
+  else if(pct>=60){emoji='👍';label='جيد، في مجال للتحسين';}
+  else if(pct>=40){emoji='😅';label='راجع المادة وحاول مجدداً';}
+  document.getElementById('rEmoji').textContent=emoji;
+  document.getElementById('rScore').textContent=pct+'%';
+  document.getElementById('rLabel').textContent=label;
+  document.getElementById('rCorrect').textContent=state.correct;
+  document.getElementById('rWrong').textContent=total-state.correct;
+  document.getElementById('rTime').textContent=`${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}`;
+  const p1=Math.min(100,pct+5), p2=Math.max(0,pct-8), p3=Math.max(0,pct-18);
+  ['aBar1','aBar2','aBar3'].forEach((id,i)=>{
+    const v=[p1,p2,p3][i];
+    document.getElementById(id).style.width=v+'%';
+    document.getElementById(['aPct1','aPct2','aPct3'][i]).textContent=v+'%';
+  });
+  goScreen('resultsScreen');
+}
+
+function retryExam() {
+  state.idx=0; state.correct=0;
+  state.qs=[...state.qs].sort(()=>Math.random()-0.5);
+  state.timeLeft=15*60; state.startTime=Date.now();
+  goScreen('quizScreen');
+  renderQ();
+  runTimer();
+}
+
+function showModal() { document.getElementById('modalBg').classList.add('show'); }
+function closeModal(e) { if(e.target===document.getElementById('modalBg')) document.getElementById('modalBg').classList.remove('show'); }
+function selPlan(p) {
+  document.getElementById('planM').classList.toggle('sel',p==='M');
+  document.getElementById('planY').classList.toggle('sel',p==='Y');
+}
+</script>
+
+</body>
+</html>
